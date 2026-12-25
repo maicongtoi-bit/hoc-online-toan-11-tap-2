@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 21. Phương trình, bất phương trình mũ và lôgarit - Luyện tập</title>
+<style>:root{--m:#93C5FD}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--n:#1C7378;margin:0;background:color-mix(in srgb,var(--m) 13%,#fff);color:#1E1A1B;font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body.ly-thuyet{--n:#4F46E5}body.luyen-tap{--n:#2C5D96}body.lam-bai{--n:#BA3A2C}
+.khung{max-width:900px;margin:0 auto;padding:0 14px}
+.dau{position:sticky;top:0;z-index:20;background:var(--n);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.dau .khung{display:flex;align-items:center;gap:10px;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.dau h1{font-size:1.02rem;margin:0;flex:1 1 12em;line-height:1.3}
+.ve{color:#fff;text-decoration:none;font-size:1.4rem;padding:2px 8px}
+#cong-cu{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #E0A100;outline-offset:1px}
+#cong-cu button{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:4px 11px;font-size:.88rem;min-height:34px}
+#cong-cu button[aria-pressed=true]{background:#fff;color:var(--n)}
+.dongho{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem}
+.phan{font-size:1.05rem;margin:26px 0 8px;color:var(--n)}
+.cau{background:#fff;border:1px solid color-mix(in srgb,var(--m) 40%,#ddd);border-radius:14px;padding:12px 16px 14px;margin:12px 0;scroll-margin-top:80px}
+.cau header{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.so{font-weight:700;color:var(--n)}
+.muc{font-size:.76rem;border-radius:20px;padding:1px 10px;background:#eef;color:#334}
+.mN{background:#E3F4E6;color:#1D5A2A}.mH{background:#E3EEFB;color:#1E4B7E}.mV{background:#FDF0D8;color:#7A4B00}.mC{background:#FBE3E0;color:#8E261B}
+.hinh{display:block;text-align:center;margin:10px 0;overflow-x:auto}
+.hinh svg,.hinh img{max-width:100%;height:auto;display:inline-block;vertical-align:middle}
+.p .hinh{margin:0}
+.kem{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.kem>div:last-child{max-width:min(360px,44vw)}
+.giua{text-align:center}.cuon{display:block;overflow-x:auto;margin:10px 0}
+.bang{border-collapse:collapse;margin:0 auto}.bang td{border:1px solid #9aa;padding:4px 10px;text-align:center}
+.rieng{list-style:none}
+.pa{display:grid;gap:8px;margin-top:10px}.cot4{grid-template-columns:repeat(4,1fr)}.cot2{grid-template-columns:1fr 1fr}
+.p{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:inherit;border:1.5px solid #c9d3d6;border-radius:10px;padding:8px 12px;min-height:46px;min-width:0}
+.p>span{min-width:0;overflow-x:auto;overflow-y:hidden;flex:1}
+.p>b{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef2f3;font-size:.88rem}
+.p.chon,.nut2 .chon{border-color:var(--n);background:color-mix(in srgb,var(--n) 12%,#fff)}.p.chon>b{background:var(--n);color:#fff}
+.dung{border-color:#217A3A!important;background:#E4F5E8!important;color:#124a22!important}.sai{border-color:#B3261E!important;background:#FBE5E3!important;color:#7c1711!important}
+.y{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e3e8ea;padding:8px 0}.y>span:first-child{min-width:0;overflow-x:auto;overflow-y:hidden}
+.nut2{display:flex;gap:6px;flex:none}.nut2 button{border:1.5px solid #c9d3d6;background:#fff;color:inherit;border-radius:8px;min-width:58px;min-height:40px}
+.ngan{margin-top:10px}.ngan input{width:9em;font-size:1.1rem;padding:6px 10px;border:1.5px solid #9fb0b4;border-radius:8px;text-align:center}
+.tl{width:100%;margin-top:10px;border:1.5px solid #9fb0b4;border-radius:8px;padding:8px}
+.cc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cc button,.nutto{border:1.5px solid var(--n);color:var(--n);background:#fff;border-radius:8px;padding:5px 13px;font-size:.92rem;min-height:38px}
+.cc .kt,.nutto{background:var(--n);color:#fff}
+.bao{margin:8px 0 0;font-weight:600}.bao:empty{display:none}
+.lg{margin-top:10px;padding:10px 14px;border-radius:10px;background:#F6F8F2;border:1px solid #d9e0cc;overflow-x:auto}
+.loi-hinh{color:#B3261E}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.bangso{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bangso button{min-width:40px;height:38px;border-radius:8px;border:1.5px solid #c9d3d6;background:#fff;color:inherit}.bangso .day{background:color-mix(in srgb,var(--n) 18%,#fff);border-color:var(--n)}.bangso .nay{outline:3px solid var(--n);outline-offset:1px}
+.bangso i{font-style:normal;align-self:center;font-weight:700;color:var(--n);margin:0 2px 0 6px}
+.dieu{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.the{background:#fff;border-radius:14px;padding:18px;margin:18px 0;border:1px solid #d5dfe1}.the h2{margin-top:0}.the label{display:block;margin:10px 0;font-weight:600}.the input{display:block;width:100%;padding:9px 12px;border:1.5px solid #9fb0b4;border-radius:8px;font-weight:400;margin-top:4px}
+.diem{font-size:2rem;font-weight:800;color:var(--n);margin:.2em 0}
+.loc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.loc button{border:1.5px solid #c9d3d6;background:#fff;color:inherit;border-radius:99px;padding:5px 12px;font-size:.86rem;font-weight:600;min-height:36px}
+.loc button.dang{background:var(--n);color:#fff;border-color:var(--n)}
+/* lý thuyết */
+.lt-ml{background:#fff;border:1px solid color-mix(in srgb,var(--m) 45%,#ddd);border-radius:14px;padding:12px 16px;margin:16px 0}
+.lt-ml b{display:block;color:var(--n);margin-bottom:6px}
+.lt-ml ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.lt-ml a{color:#1e293b;text-decoration:none}.lt-ml a:hover{color:var(--n);text-decoration:underline}
+.lt-sec{font-size:1.22rem;color:var(--n);margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--n) 25%,#dde);scroll-margin-top:76px}
+.lt-sub{font-size:1.05rem;color:#1e293b;margin:18px 0 8px}
+.lt-doan{background:#fff;border:1px solid color-mix(in srgb,var(--m) 35%,#e2e8f0);border-radius:12px;padding:12px 16px;margin:10px 0}
+.khung-lt{border-radius:12px;padding:12px 16px;margin:12px 0;border:1px solid transparent;border-left-width:5px}
+.khung-lt .ktd{font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.k-dn{background:#EFF6FF;border-color:#BFDBFE;border-left-color:#2563EB}.k-dn .ktd{color:#1D4ED8}
+.k-dl{background:#EEF2FF;border-color:#C7D2FE;border-left-color:#4F46E5}.k-dl .ktd{color:#4338CA}
+.k-tc{background:#F0FDFA;border-color:#99F6E4;border-left-color:#0D9488}.k-tc .ktd{color:#0F766E}
+.k-ct{background:#FFFBEB;border-color:#FDE68A;border-left-color:#D97706}.k-ct .ktd{color:#B45309}
+.k-cy{background:#FEF2F2;border-color:#FECACA;border-left-color:#DC2626}.k-cy .ktd{color:#B91C1C}
+.k-pp{background:#ECFDF5;border-color:#A7F3D0;border-left-color:#059669}.k-pp .ktd{color:#047857}
+.vd{background:#fff;border:1px solid #cbd5e1;border-left:5px solid var(--n);border-radius:12px;padding:12px 16px;margin:14px 0}
+.vd .ktd{font-weight:700;color:var(--n);margin-bottom:6px}
+.lt-chuyen{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px;padding-top:16px;border-top:1px solid #d5dfe1}
+.lt-chuyen a{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:.94rem}
+.lt-chuyen a:hover{filter:brightness(1.1)}
+.lt-chuyen .luyen-tap{background:#2C5D96}.lt-chuyen .lam-bai{background:#BA3A2C}
+footer{text-align:center;color:#566;font-size:.9rem;padding:20px 14px 34px}
+@media(max-width:640px){body{font-size:16px}.cot4{grid-template-columns:1fr 1fr}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau,.khung-lt,.vd{padding:10px 12px}}
+@media print{.dau,.cc,footer,.bangso,.dieu,.loc,.lt-chuyen{display:none}.cau,.vd,.khung-lt{break-inside:avoid}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
+macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1],vv:['\\overrightarrow{#1}',1],vec:['\\overrightarrow{#1}',1],wideparen:['\\overset{\\frown}{#1}',1],parallelogram:'\\unicode{x25B1}'}},
+chtml:{mtextInheritFont:true},options:{ignoreHtmlClass:'khong-toan',enableMenu:true}};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body class="luyen-tap">
+<header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về danh sách đề">←</a><h1>Bài 21. Phương trình, bất phương trình mũ và lôgarit</h1><div id="cong-cu"></div></div></header>
+<main class="khung" id="than">
+<h2 class="phan">PHẦN I. Trắc nghiệm nhiều lựa chọn</h2>
+<section class="cau" id="c1" data-n="1" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 1</span><span class="muc mN" title="Mã ID: 1D6N4-1">Nhận biết</span></header><div class="de">Nghiệm của phương trình $3^{x-1} = 27$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 2$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 3$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = 4$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 10$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $3^{x-1} = 27 \Leftrightarrow 3^{x-1} = 3^3 \Leftrightarrow x - 1 = 3 \Leftrightarrow x = 4$.</div></section>
+<section class="cau" id="c2" data-n="2" data-loai="mc" data-muc="N" data-da="B"><header><span class="so">Câu 2</span><span class="muc mN" title="Mã ID: 1D6N4-1">Nhận biết</span></header><div class="de">Nghiệm của phương trình $2^{2x+1} = 32$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = \dfrac{5}{2}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 2$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = \dfrac{3}{2}$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 3$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $2^{2x+1} = 32 \Leftrightarrow 2^{2x+1} = 2^5 \Leftrightarrow 2x + 1 = 5 \Leftrightarrow x = 2$.</div></section>
+<section class="cau" id="c3" data-n="3" data-loai="mc" data-muc="N" data-da="A"><header><span class="so">Câu 3</span><span class="muc mN" title="Mã ID: 1D6N4-1">Nhận biết</span></header><div class="de">Số nghiệm thực của phương trình $5^x = -3$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$2$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$3$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Vì $5^x &gt; 0$ với mọi $x \in \mathbb{R}$ mà $-3 &lt; 0$ nên phương trình $5^x = -3$ vô nghiệm. Vậy số nghiệm thực là $0$.</div></section>
+<section class="cau" id="c4" data-n="4" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 4</span><span class="muc mN" title="Mã ID: 1D6N4-1">Nhận biết</span></header><div class="de">Nghiệm của phương trình $\left(\dfrac{1}{3}\right)^{x+2} = 9$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 0$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 4$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = -4$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = -2$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $\left(\dfrac{1}{3}\right)^{x+2} = 9 \Leftrightarrow 3^{-(x+2)} = 3^2 \Leftrightarrow -x - 2 = 2 \Leftrightarrow x = -4$.</div></section>
+<section class="cau" id="c5" data-n="5" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 5</span><span class="muc mN" title="Mã ID: 1D6N4-2">Nhận biết</span></header><div class="de">Nghiệm của phương trình $\log_2 x = 5$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 10$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 25$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = 32$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 16$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $x &gt; 0$.<br>
+Ta có $\log_2 x = 5 \Leftrightarrow x = 2^5 = 32$ (thỏa mãn điều kiện).</div></section>
+<section class="cau" id="c6" data-n="6" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 6</span><span class="muc mN" title="Mã ID: 1D6N4-2">Nhận biết</span></header><div class="de">Nghiệm của phương trình $\log_3(x - 2) = 2$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 8$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 7$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = 11$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 5$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $x &gt; 2$.<br>
+Ta có $\log_3(x - 2) = 2 \Leftrightarrow x - 2 = 3^2 = 9 \Leftrightarrow x = 11$ (thỏa mãn điều kiện).</div></section>
+<section class="cau" id="c7" data-n="7" data-loai="mc" data-muc="N" data-da="A"><header><span class="so">Câu 7</span><span class="muc mN" title="Mã ID: 1D6N4-2">Nhận biết</span></header><div class="de">Nghiệm của phương trình $\log_5(2x + 1) = 1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 2$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 3$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = 0$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 12$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $2x + 1 &gt; 0 \Leftrightarrow x &gt; -\dfrac{1}{2}$.<br>
+Ta có $\log_5(2x + 1) = 1 \Leftrightarrow 2x + 1 = 5^1 = 5 \Leftrightarrow x = 2$ (thỏa mãn điều kiện).</div></section>
+<section class="cau" id="c8" data-n="8" data-loai="mc" data-muc="N" data-da="B"><header><span class="so">Câu 8</span><span class="muc mN" title="Mã ID: 1D6N4-2">Nhận biết</span></header><div class="de">Nghiệm của phương trình $\log_{\frac{1}{2}}(x + 3) = -1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = -\dfrac{5}{2}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = -1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = -5$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 1$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $x &gt; -3$.<br>
+Ta có $\log_{\frac{1}{2}}(x + 3) = -1 \Leftrightarrow x + 3 = \left(\dfrac{1}{2}\right)^{-1} = 2 \Leftrightarrow x = -1$ (thỏa mãn điều kiện).</div></section>
+<section class="cau" id="c9" data-n="9" data-loai="mc" data-muc="N" data-da="B"><header><span class="so">Câu 9</span><span class="muc mN" title="Mã ID: 1D6N4-3">Nhận biết</span></header><div class="de">Tập nghiệm của bất phương trình $2^x &gt; 8$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; 3)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(3; +\infty)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$[3; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(4; +\infty)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Vì cơ số $2 &gt; 1$ nên $2^x &gt; 8 \Leftrightarrow 2^x &gt; 2^3 \Leftrightarrow x &gt; 3$.<br>
+Vậy tập nghiệm của bất phương trình là $(3; +\infty)$.</div></section>
+<section class="cau" id="c10" data-n="10" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 10</span><span class="muc mN" title="Mã ID: 1D6N4-3">Nhận biết</span></header><div class="de">Tập nghiệm của bất phương trình $\left(\dfrac{1}{3}\right)^x \ge 9$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$[-2; +\infty)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(-\infty; 2]$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(-\infty; -2]$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$[2; +\infty)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $\left(\dfrac{1}{3}\right)^x \ge 9 \Leftrightarrow \left(\dfrac{1}{3}\right)^x \ge \left(\dfrac{1}{3}\right)^{-2}$.<br>
+Vì cơ số $0 &lt; \dfrac{1}{3} &lt; 1$ nên bất phương trình đảo chiều thành $x \le -2$.<br>
+Vậy tập nghiệm là $(-\infty; -2]$.</div></section>
+<section class="cau" id="c11" data-n="11" data-loai="mc" data-muc="N" data-da="B"><header><span class="so">Câu 11</span><span class="muc mN" title="Mã ID: 1D6N4-3">Nhận biết</span></header><div class="de">Tập nghiệm của bất phương trình $5^x &gt; -2$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\varnothing$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\mathbb{R}$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(0; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(-2; +\infty)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Vì $5^x &gt; 0 &gt; -2$ đúng với mọi $x \in \mathbb{R}$ nên tập nghiệm của bất phương trình là $\mathbb{R}$.</div></section>
+<section class="cau" id="c12" data-n="12" data-loai="mc" data-muc="N" data-da="B"><header><span class="so">Câu 12</span><span class="muc mN" title="Mã ID: 1D6N4-4">Nhận biết</span></header><div class="de">Tập nghiệm của bất phương trình $\log_3 x &lt; 2$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; 9)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(0; 9)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(0; 6)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(9; +\infty)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $x &gt; 0$.<br>
+Vì cơ số $3 &gt; 1$ nên $\log_3 x &lt; 2 \Leftrightarrow 0 &lt; x &lt; 3^2 \Leftrightarrow 0 &lt; x &lt; 9$.<br>
+Vậy tập nghiệm là $(0; 9)$.</div></section>
+<section class="cau" id="c13" data-n="13" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 13</span><span class="muc mN" title="Mã ID: 1D6N4-4">Nhận biết</span></header><div class="de">Tập nghiệm của bất phương trình $\log_{\frac{1}{2}} x \ge -3$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$[8; +\infty)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(-\infty; 8]$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(0; 8]$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\left(0; \dfrac{1}{8}\right]$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $x &gt; 0$.<br>
+Vì cơ số $0 &lt; \dfrac{1}{2} &lt; 1$ nên $\log_{\frac{1}{2}} x \ge -3 \Leftrightarrow 0 &lt; x \le \left(\dfrac{1}{2}\right)^{-3} \Leftrightarrow 0 &lt; x \le 8$.<br>
+Vậy tập nghiệm là $(0; 8]$.</div></section>
+<section class="cau" id="c14" data-n="14" data-loai="mc" data-muc="N" data-da="C"><header><span class="so">Câu 14</span><span class="muc mN" title="Mã ID: 1D6N4-4">Nhận biết</span></header><div class="de">Điều kiện xác định của phương trình $\log_2(x - 3) + \log_2(5 - x) = 1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x &gt; 3$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x &lt; 5$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$3 &lt; x &lt; 5$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$3 \le x \le 5$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Phương trình xác định khi và chỉ khi $\heva{&amp;x - 3 &gt; 0\\&amp;5 - x &gt; 0} \Leftrightarrow \heva{&amp;x &gt; 3\\&amp;x &lt; 5} \Leftrightarrow 3 &lt; x &lt; 5$.</div></section>
+<section class="cau" id="c15" data-n="15" data-loai="mc" data-muc="H" data-da="B"><header><span class="so">Câu 15</span><span class="muc mH" title="Mã ID: 1D6H4-1">Thông hiểu</span></header><div class="de">Tập nghiệm của phương trình $3^{x^2-4x+3} = 1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\{-3; -1\}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\{1; 3\}$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\{0; 4\}$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\{-1; 3\}$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $3^{x^2-4x+3} = 1 \Leftrightarrow x^2 - 4x + 3 = 0 \Leftrightarrow \hoac{&amp;x = 1\\&amp;x = 3.}$<br>
+Vậy tập nghiệm là $\{1; 3\}$.</div></section>
+<section class="cau" id="c16" data-n="16" data-loai="mc" data-muc="H" data-da="C"><header><span class="so">Câu 16</span><span class="muc mH" title="Mã ID: 1D6H4-1">Thông hiểu</span></header><div class="de">Tổng các nghiệm của phương trình $2^{x^2-3x+2} = 4^x$ bằng</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$3$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$-5$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$5$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$2$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $2^{x^2-3x+2} = 4^x \Leftrightarrow 2^{x^2-3x+2} = 2^{2x} \Leftrightarrow x^2 - 3x + 2 = 2x \Leftrightarrow x^2 - 5x + 2 = 0$.<br>
+Phương trình bậc hai có $\Delta = (-5)^2 - 4\cdot 1\cdot 2 = 17 &gt; 0$ nên có hai nghiệm phân biệt $x_1, x_2$.<br>
+Theo định lí Viète, tổng các nghiệm là $x_1 + x_2 = 5$.</div></section>
+<section class="cau" id="c17" data-n="17" data-loai="mc" data-muc="H" data-da="D"><header><span class="so">Câu 17</span><span class="muc mH" title="Mã ID: 1D6H4-1">Thông hiểu</span></header><div class="de">Tích các nghiệm của phương trình $4^x - 6\cdot 2^x + 8 = 0$ bằng</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$8$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$6$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$3$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$2$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 2^x$ ($t &gt; 0$). Phương trình trở thành:
+\[
+t^2 - 6t + 8 = 0 \Leftrightarrow \hoac{&amp;t = 2\\&amp;t = 4} \quad (\text{cả hai đều thỏa mãn } t &gt; 0).
+\]
+Suy ra $\hoac{&amp;2^x = 2\\&amp;2^x = 4} \Leftrightarrow \hoac{&amp;x = 1\\&amp;x = 2.}$<br>
+Vậy tích các nghiệm bằng $1\cdot 2 = 2$.</div></section>
+<section class="cau" id="c18" data-n="18" data-loai="mc" data-muc="H" data-da="B"><header><span class="so">Câu 18</span><span class="muc mH" title="Mã ID: 1D6H4-1">Thông hiểu</span></header><div class="de">Phương trình $9^x - 2\cdot 3^x - 3 = 0$ có nghiệm là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 3$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = 1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = 0$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = -1$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 3^x$ ($t &gt; 0$). Phương trình trở thành:
+\[
+t^2 - 2t - 3 = 0 \Leftrightarrow \hoac{&amp;t = 3\quad(\text{nhận})\\&amp;t = -1\quad(\text{loại}).}
+\]
+Với $t = 3 \Rightarrow 3^x = 3 \Leftrightarrow x = 1$.</div></section>
+<section class="cau" id="c19" data-n="19" data-loai="mc" data-muc="H" data-da="C"><header><span class="so">Câu 19</span><span class="muc mH" title="Mã ID: 1D6H4-2">Thông hiểu</span></header><div class="de">Tập nghiệm của phương trình $\log_2(x^2 - 3x + 2) = 1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\{3\}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\{1; 2\}$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\{0; 3\}$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\{-3; 0\}$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $\log_2(x^2 - 3x + 2) = 1 \Leftrightarrow x^2 - 3x + 2 = 2^1 \Leftrightarrow x^2 - 3x = 0 \Leftrightarrow \hoac{&amp;x = 0\\&amp;x = 3.}$<br>
+(Vì $x^2 - 3x + 2 = 2 &gt; 0$ nên điều kiện xác định tự động thỏa mãn.)<br>
+Vậy tập nghiệm là $\{0; 3\}$.</div></section>
+<section class="cau" id="c20" data-n="20" data-loai="mc" data-muc="H" data-da="B"><header><span class="so">Câu 20</span><span class="muc mH" title="Mã ID: 1D6H4-2">Thông hiểu</span></header><div class="de">Số nghiệm của phương trình $\log_3(x + 2) + \log_3(x - 4) = 3$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$2$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$3$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $\heva{&amp;x + 2 &gt; 0\\&amp;x - 4 &gt; 0} \Leftrightarrow x &gt; 4$.<br>
+Phương trình tương đương với:
+\begin{align*}
+\log_3\!\left[(x + 2)(x - 4)\right] = 3 &amp;\Leftrightarrow (x + 2)(x - 4) = 27 \\
+&amp;\Leftrightarrow x^2 - 2x - 35 = 0 \Leftrightarrow \hoac{&amp;x = 7\quad(\text{nhận})\\&amp;x = -5\quad(\text{loại}).}
+\end{align*}
+Vậy phương trình có đúng $1$ nghiệm.</div></section>
+<section class="cau" id="c21" data-n="21" data-loai="mc" data-muc="H" data-da="C"><header><span class="so">Câu 21</span><span class="muc mH" title="Mã ID: 1D6H4-2">Thông hiểu</span></header><div class="de">Nghiệm của phương trình $\log_2(2x - 1) = \log_2(x + 4)$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$x = 3$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$x = -3$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$x = 5$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$x = 4$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $\heva{&amp;2x - 1 &gt; 0\\&amp;x + 4 &gt; 0} \Leftrightarrow x &gt; \dfrac{1}{2}$.<br>
+Phương trình tương đương với $2x - 1 = x + 4 \Leftrightarrow x = 5$ (thỏa mãn điều kiện).</div></section>
+<section class="cau" id="c22" data-n="22" data-loai="mc" data-muc="H" data-da="D"><header><span class="so">Câu 22</span><span class="muc mH" title="Mã ID: 1D6H4-2">Thông hiểu</span></header><div class="de">Tổng các nghiệm của phương trình $\log_2^2 x - 5\log_2 x + 6 = 0$ bằng</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$5$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$6$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$10$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$12$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện: $x &gt; 0$.<br>
+Đặt $t = \log_2 x$, phương trình trở thành:
+\[
+t^2 - 5t + 6 = 0 \Leftrightarrow \hoac{&amp;t = 2\\&amp;t = 3} \Leftrightarrow \hoac{&amp;\log_2 x = 2\\&amp;\log_2 x = 3} \Leftrightarrow \hoac{&amp;x = 4\\&amp;x = 8.}
+\]
+Cả hai nghiệm đều thỏa mãn $x &gt; 0$. Tổng các nghiệm bằng $4 + 8 = 12$.</div></section>
+<section class="cau" id="c23" data-n="23" data-loai="mc" data-muc="H" data-da="B"><header><span class="so">Câu 23</span><span class="muc mH" title="Mã ID: 1D6H4-3">Thông hiểu</span></header><div class="de">Tập nghiệm của bất phương trình $2^{x^2-3x} \le 16$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-1; 4)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$[-1; 4]$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(-\infty; -1] \cup [4; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$[-4; 1]$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Vì cơ số $2 &gt; 1$ nên:
+\[
+2^{x^2-3x} \le 2^4 \Leftrightarrow x^2 - 3x \le 4 \Leftrightarrow x^2 - 3x - 4 \le 0 \Leftrightarrow -1 \le x \le 4.
+\]
+Vậy tập nghiệm của bất phương trình là $[-1; 4]$.</div></section>
+<section class="cau" id="c24" data-n="24" data-loai="mc" data-muc="H" data-da="B"><header><span class="so">Câu 24</span><span class="muc mH" title="Mã ID: 1D6H4-3">Thông hiểu</span></header><div class="de">Số nghiệm nguyên của bất phương trình $\left(\dfrac{1}{5}\right)^{x^2-2x} &gt; \dfrac{1}{125}$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$2$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$3$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$4$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$5$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $\left(\dfrac{1}{5}\right)^{x^2-2x} &gt; \left(\dfrac{1}{5}\right)^3$.<br>
+Vì cơ số $0 &lt; \dfrac{1}{5} &lt; 1$ nên bất phương trình tương đương:
+\[
+x^2 - 2x &lt; 3 \Leftrightarrow x^2 - 2x - 3 &lt; 0 \Leftrightarrow -1 &lt; x &lt; 3.
+\]
+Các nghiệm nguyên là $x \in \{0; 1; 2\}$. Vậy có $3$ nghiệm nguyên.</div></section>
+<section class="cau" id="c25" data-n="25" data-loai="mc" data-muc="H" data-da="C"><header><span class="so">Câu 25</span><span class="muc mH" title="Mã ID: 1D6H4-4">Thông hiểu</span></header><div class="de">Tập nghiệm của bất phương trình $\log_{\frac{1}{3}}(2x - 1) &gt; -1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; 2)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(2; +\infty)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\left(\dfrac{1}{2}; 2\right)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\left(\dfrac{1}{2}; \dfrac{2}{3}\right)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $2x - 1 &gt; 0 \Leftrightarrow x &gt; \dfrac{1}{2}$.<br>
+Vì cơ số $0 &lt; \dfrac{1}{3} &lt; 1$ nên bất phương trình đảo chiều:
+\[
+2x - 1 &lt; \left(\dfrac{1}{3}\right)^{-1} \Leftrightarrow 2x - 1 &lt; 3 \Leftrightarrow x &lt; 2.
+\]
+Kết hợp điều kiện, tập nghiệm là $\left(\dfrac{1}{2}; 2\right)$.</div></section>
+<section class="cau" id="c26" data-n="26" data-loai="mc" data-muc="H" data-da="C"><header><span class="so">Câu 26</span><span class="muc mH" title="Mã ID: 1D6H4-4">Thông hiểu</span></header><div class="de">Tập nghiệm của bất phương trình $\log_2(x - 1) \le \log_2(5 - x)$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; 3]$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$[3; 5)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(1; 3]$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(1; 3)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $\heva{&amp;x - 1 &gt; 0\\&amp;5 - x &gt; 0} \Leftrightarrow 1 &lt; x &lt; 5$.<br>
+Vì cơ số $2 &gt; 1$ nên bất phương trình tương đương:
+\[
+x - 1 \le 5 - x \Leftrightarrow 2x \le 6 \Leftrightarrow x \le 3.
+\]
+Kết hợp điều kiện $1 &lt; x &lt; 5$, ta được tập nghiệm là $(1; 3]$.</div></section>
+<section class="cau" id="c27" data-n="27" data-loai="mc" data-muc="H" data-da="C"><header><span class="so">Câu 27</span><span class="muc mH" title="Mã ID: 1D6H4-5">Thông hiểu</span></header><div class="de"><div class="kem"><div>
+Cho đồ thị hàm số $y = 2^x$ và đường thẳng $y = 4$ trên cùng mặt phẳng tọa độ như hình vẽ bên. Dựa vào đồ thị, tập nghiệm của bất phương trình $2^x \ge 4$ là
+</div><div>
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:12.12em" viewBox="0 0 132.73 121.87" version="1.2">
+<defs>
+<g>
+<symbol overflow="visible" id="h9663a8d588-glyph0-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph0-1">
+<path style="stroke:none;" d="M 3.3125 -3 C 3.375 -3.265625 3.609375 -4.171875 4.296875 -4.171875 C 4.359375 -4.171875 4.59375 -4.171875 4.796875 -4.046875 C 4.515625 -4 4.328125 -3.75 4.328125 -3.515625 C 4.328125 -3.34375 4.4375 -3.15625 4.703125 -3.15625 C 4.921875 -3.15625 5.234375 -3.34375 5.234375 -3.734375 C 5.234375 -4.25 4.65625 -4.390625 4.3125 -4.390625 C 3.734375 -4.390625 3.390625 -3.859375 3.265625 -3.640625 C 3.015625 -4.296875 2.484375 -4.390625 2.203125 -4.390625 C 1.15625 -4.390625 0.59375 -3.109375 0.59375 -2.859375 C 0.59375 -2.765625 0.703125 -2.765625 0.71875 -2.765625 C 0.796875 -2.765625 0.828125 -2.78125 0.84375 -2.875 C 1.1875 -3.921875 1.84375 -4.171875 2.171875 -4.171875 C 2.359375 -4.171875 2.71875 -4.078125 2.71875 -3.515625 C 2.71875 -3.203125 2.546875 -2.53125 2.171875 -1.140625 C 2.015625 -0.53125 1.671875 -0.109375 1.234375 -0.109375 C 1.171875 -0.109375 0.9375 -0.109375 0.734375 -0.234375 C 0.984375 -0.28125 1.203125 -0.5 1.203125 -0.78125 C 1.203125 -1.046875 0.984375 -1.125 0.828125 -1.125 C 0.53125 -1.125 0.28125 -0.859375 0.28125 -0.546875 C 0.28125 -0.09375 0.78125 0.109375 1.21875 0.109375 C 1.875 0.109375 2.234375 -0.59375 2.265625 -0.640625 C 2.390625 -0.28125 2.75 0.109375 3.34375 0.109375 C 4.359375 0.109375 4.921875 -1.171875 4.921875 -1.421875 C 4.921875 -1.515625 4.84375 -1.515625 4.8125 -1.515625 C 4.71875 -1.515625 4.703125 -1.484375 4.6875 -1.40625 C 4.359375 -0.34375 3.671875 -0.109375 3.359375 -0.109375 C 2.96875 -0.109375 2.8125 -0.421875 2.8125 -0.765625 C 2.8125 -0.984375 2.875 -1.203125 2.984375 -1.640625 Z M 3.3125 -3 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph0-2">
+<path style="stroke:none;" d="M 4.828125 -3.78125 C 4.875 -3.921875 4.875 -3.9375 4.875 -4.015625 C 4.875 -4.1875 4.734375 -4.28125 4.578125 -4.28125 C 4.484375 -4.28125 4.328125 -4.21875 4.234375 -4.078125 C 4.21875 -4.03125 4.140625 -3.71875 4.09375 -3.53125 C 4.03125 -3.28125 3.953125 -3.015625 3.890625 -2.75 L 3.453125 -0.953125 C 3.40625 -0.8125 2.984375 -0.109375 2.328125 -0.109375 C 1.8125 -0.109375 1.703125 -0.546875 1.703125 -0.921875 C 1.703125 -1.375 1.875 -1.984375 2.21875 -2.859375 C 2.375 -3.265625 2.421875 -3.375 2.421875 -3.578125 C 2.421875 -4.03125 2.09375 -4.390625 1.59375 -4.390625 C 0.65625 -4.390625 0.28125 -2.953125 0.28125 -2.859375 C 0.28125 -2.765625 0.390625 -2.765625 0.40625 -2.765625 C 0.5 -2.765625 0.515625 -2.78125 0.5625 -2.9375 C 0.828125 -3.875 1.234375 -4.171875 1.5625 -4.171875 C 1.65625 -4.171875 1.8125 -4.171875 1.8125 -3.859375 C 1.8125 -3.609375 1.71875 -3.34375 1.65625 -3.15625 C 1.25 -2.109375 1.078125 -1.546875 1.078125 -1.078125 C 1.078125 -0.1875 1.703125 0.109375 2.28125 0.109375 C 2.671875 0.109375 3.015625 -0.0625 3.296875 -0.34375 C 3.15625 0.171875 3.046875 0.671875 2.640625 1.1875 C 2.390625 1.53125 2 1.8125 1.546875 1.8125 C 1.40625 1.8125 0.96875 1.78125 0.796875 1.40625 C 0.953125 1.40625 1.078125 1.40625 1.21875 1.28125 C 1.328125 1.1875 1.421875 1.0625 1.421875 0.875 C 1.421875 0.5625 1.15625 0.53125 1.046875 0.53125 C 0.828125 0.53125 0.5 0.6875 0.5 1.171875 C 0.5 1.671875 0.9375 2.03125 1.546875 2.03125 C 2.578125 2.03125 3.59375 1.140625 3.875 0.015625 Z M 4.828125 -3.78125 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph0-3">
+<path style="stroke:none;" d="M 7.359375 -4.328125 C 7.359375 -5.9375 6.296875 -7 4.8125 -7 C 2.671875 -7 0.484375 -4.75 0.484375 -2.4375 C 0.484375 -0.78125 1.59375 0.21875 3.03125 0.21875 C 5.140625 0.21875 7.359375 -1.953125 7.359375 -4.328125 Z M 3.09375 -0.046875 C 2.109375 -0.046875 1.40625 -0.84375 1.40625 -2.15625 C 1.40625 -2.59375 1.546875 -4.046875 2.3125 -5.203125 C 3 -6.234375 3.96875 -6.75 4.765625 -6.75 C 5.578125 -6.75 6.46875 -6.203125 6.46875 -4.71875 C 6.46875 -4 6.203125 -2.453125 5.21875 -1.234375 C 4.734375 -0.625 3.921875 -0.046875 3.09375 -0.046875 Z M 3.09375 -0.046875 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph1-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph1-1">
+<path style="stroke:none;" d="M 6.828125 -3.25 C 6.96875 -3.25 7.171875 -3.25 7.171875 -3.453125 C 7.171875 -3.640625 6.96875 -3.640625 6.84375 -3.640625 L 0.890625 -3.640625 C 0.75 -3.640625 0.5625 -3.640625 0.5625 -3.453125 C 0.5625 -3.25 0.75 -3.25 0.890625 -3.25 Z M 6.84375 -1.328125 C 6.96875 -1.328125 7.171875 -1.328125 7.171875 -1.515625 C 7.171875 -1.71875 6.96875 -1.71875 6.828125 -1.71875 L 0.890625 -1.71875 C 0.75 -1.71875 0.5625 -1.71875 0.5625 -1.515625 C 0.5625 -1.328125 0.75 -1.328125 0.890625 -1.328125 Z M 6.84375 -1.328125 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph1-2">
+<path style="stroke:none;" d="M 1.265625 -0.765625 L 2.3125 -1.78125 C 3.859375 -3.15625 4.46875 -3.703125 4.46875 -4.6875 C 4.46875 -5.828125 3.5625 -6.625 2.359375 -6.625 C 1.234375 -6.625 0.5 -5.703125 0.5 -4.8125 C 0.5 -4.265625 1 -4.265625 1.03125 -4.265625 C 1.1875 -4.265625 1.546875 -4.375 1.546875 -4.796875 C 1.546875 -5.046875 1.359375 -5.3125 1.015625 -5.3125 C 0.9375 -5.3125 0.921875 -5.3125 0.890625 -5.296875 C 1.109375 -5.9375 1.65625 -6.3125 2.21875 -6.3125 C 3.125 -6.3125 3.5625 -5.5 3.5625 -4.6875 C 3.5625 -3.890625 3.0625 -3.109375 2.515625 -2.5 L 0.609375 -0.375 C 0.5 -0.265625 0.5 -0.234375 0.5 0 L 4.1875 0 L 4.46875 -1.734375 L 4.21875 -1.734375 C 4.15625 -1.4375 4.09375 -1 4 -0.84375 C 3.921875 -0.765625 3.265625 -0.765625 3.046875 -0.765625 Z M 1.265625 -0.765625 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph1-3">
+<path style="stroke:none;" d="M 2.921875 -1.640625 L 2.921875 -0.78125 C 2.921875 -0.421875 2.90625 -0.3125 2.171875 -0.3125 L 1.953125 -0.3125 L 1.953125 0 C 2.359375 -0.03125 2.875 -0.03125 3.296875 -0.03125 C 3.71875 -0.03125 4.25 -0.03125 4.65625 0 L 4.65625 -0.3125 L 4.4375 -0.3125 C 3.703125 -0.3125 3.6875 -0.421875 3.6875 -0.78125 L 3.6875 -1.640625 L 4.6875 -1.640625 L 4.6875 -1.953125 L 3.6875 -1.953125 L 3.6875 -6.46875 C 3.6875 -6.671875 3.6875 -6.734375 3.53125 -6.734375 C 3.4375 -6.734375 3.40625 -6.734375 3.328125 -6.609375 L 0.28125 -1.953125 L 0.28125 -1.640625 Z M 2.984375 -1.953125 L 0.5625 -1.953125 L 2.984375 -5.65625 Z M 2.984375 -1.953125 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph1-4">
+<path style="stroke:none;" d="M 2.921875 -6.359375 C 2.921875 -6.59375 2.921875 -6.625 2.6875 -6.625 C 2.078125 -5.984375 1.203125 -5.984375 0.890625 -5.984375 L 0.890625 -5.671875 C 1.078125 -5.671875 1.671875 -5.671875 2.1875 -5.9375 L 2.1875 -0.78125 C 2.1875 -0.421875 2.15625 -0.3125 1.265625 -0.3125 L 0.9375 -0.3125 L 0.9375 0 C 1.296875 -0.03125 2.15625 -0.03125 2.546875 -0.03125 C 2.953125 -0.03125 3.8125 -0.03125 4.15625 0 L 4.15625 -0.3125 L 3.84375 -0.3125 C 2.953125 -0.3125 2.921875 -0.421875 2.921875 -0.78125 Z M 2.921875 -6.359375 "/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph2-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="h9663a8d588-glyph2-1">
+<path style="stroke:none;" d="M 1.734375 -0.734375 C 1.65625 -0.5 1.4375 -0.125 1.078125 -0.125 C 1.0625 -0.125 0.84375 -0.125 0.703125 -0.21875 C 0.984375 -0.3125 1.015625 -0.5625 1.015625 -0.609375 C 1.015625 -0.765625 0.890625 -0.859375 0.734375 -0.859375 C 0.53125 -0.859375 0.328125 -0.703125 0.328125 -0.4375 C 0.328125 -0.09375 0.71875 0.0625 1.0625 0.0625 C 1.390625 0.0625 1.671875 -0.125 1.84375 -0.421875 C 2.015625 -0.0625 2.390625 0.0625 2.671875 0.0625 C 3.46875 0.0625 3.890625 -0.796875 3.890625 -1 C 3.890625 -1.078125 3.796875 -1.078125 3.78125 -1.078125 C 3.6875 -1.078125 3.671875 -1.046875 3.65625 -0.96875 C 3.5 -0.484375 3.09375 -0.125 2.703125 -0.125 C 2.421875 -0.125 2.28125 -0.3125 2.28125 -0.578125 C 2.28125 -0.765625 2.4375 -1.390625 2.640625 -2.15625 C 2.78125 -2.703125 3.09375 -2.875 3.3125 -2.875 C 3.328125 -2.875 3.546875 -2.875 3.6875 -2.78125 C 3.46875 -2.71875 3.390625 -2.515625 3.390625 -2.390625 C 3.390625 -2.234375 3.5 -2.140625 3.671875 -2.140625 C 3.828125 -2.140625 4.046875 -2.265625 4.046875 -2.5625 C 4.046875 -2.953125 3.609375 -3.0625 3.328125 -3.0625 C 2.984375 -3.0625 2.703125 -2.84375 2.546875 -2.578125 C 2.421875 -2.859375 2.109375 -3.0625 1.71875 -3.0625 C 0.9375 -3.0625 0.5 -2.21875 0.5 -2 C 0.5 -1.90625 0.59375 -1.90625 0.609375 -1.90625 C 0.703125 -1.90625 0.703125 -1.9375 0.75 -2.03125 C 0.921875 -2.578125 1.359375 -2.875 1.703125 -2.875 C 1.921875 -2.875 2.109375 -2.75 2.109375 -2.40625 C 2.109375 -2.28125 2.03125 -1.921875 1.96875 -1.6875 Z M 1.734375 -0.734375 "/>
+</symbol>
+</g>
+<clipPath id="h9663a8d588-clip1">
+  <path d="M 31 0.0585938 L 57 0.0585938 L 57 26 L 31 26 Z M 31 0.0585938 "/>
+</clipPath>
+<clipPath id="h9663a8d588-clip2">
+  <path d="M 0 0.0585938 L 103 0.0585938 L 103 118 L 0 118 Z M 0 0.0585938 "/>
+</clipPath>
+</defs>
+<g id="h9663a8d588-surface1">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -40.53622 0.0000788443 L 54.848825 0.0000788443 " transform="matrix(0.99797,0,0,-0.99797,43.832835,105.078204)"/>
+<path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.442218 0.0000788443 L 1.285342 1.569671 L 2.663139 0.0000788443 L 1.285342 -1.569514 Z M 5.442218 0.0000788443 " transform="matrix(0.99797,0,0,-0.99797,96.111799,105.078204)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph0-1" x="99.832919" y="113.070945"/>
+</g>
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -0.000805423 -11.053611 L -0.000805423 91.701865 " transform="matrix(0.99797,0,0,-0.99797,43.832835,105.078204)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 43.832031 10.59375 L 42.265625 14.738281 L 43.832031 13.363281 L 45.398438 14.738281 Z M 43.832031 10.59375 "/>
+<g clip-path="url(#h9663a8d588-clip1)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.440834 0.000805423 L 1.287872 1.570398 L 2.665669 0.000805423 L 1.287872 -1.568787 Z M 5.440834 0.000805423 " transform="matrix(0,-0.99797,-0.99797,0,43.832835,16.023539)"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph0-2" x="34.890027" y="10.63532"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph0-3" x="32.45997" y="115.385237"/>
+</g>
+<g clip-path="url(#h9663a8d588-clip2)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:1.19553;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,75%);stroke-opacity:1;stroke-miterlimit:10;" d="M -36.849048 4.607088 C -36.849048 4.607088 -34.465302 5.037649 -33.54938 5.217702 C -32.633458 5.397755 -31.165635 5.703063 -30.249713 5.906601 C -29.333791 6.110139 -27.862053 6.454588 -26.946131 6.685526 C -26.03021 6.916463 -24.562386 7.307883 -23.646464 7.570134 C -22.730542 7.832385 -21.262719 8.274689 -20.346797 8.572168 C -19.430875 8.865733 -17.959137 9.370664 -17.043215 9.703371 C -16.127293 10.039992 -14.65947 10.60755 -13.743548 10.987227 C -12.827626 11.366904 -11.359803 12.008833 -10.443881 12.439394 C -9.527959 12.869956 -8.056221 13.597996 -7.140299 14.083356 C -6.224377 14.572631 -4.756554 15.394612 -3.840632 15.946514 C -2.92471 16.498415 -1.456886 17.429994 -0.540964 18.056266 C 0.374957 18.678623 1.846695 19.735456 2.762617 20.440011 C 3.678539 21.14848 5.146362 22.34231 6.062284 23.14472 C 6.978206 23.943216 8.44603 25.297528 9.361952 26.201708 C 10.277874 27.105887 11.749611 28.640252 12.665533 29.665771 C 13.581455 30.691291 15.049279 32.429194 15.965201 33.587796 C 16.881122 34.750312 18.348946 36.715238 19.264868 38.026494 C 20.18079 39.341664 21.648613 41.568842 22.568449 43.056236 C 23.484371 44.543631 24.952195 47.064373 25.868117 48.747477 C 26.784039 50.430582 28.251862 53.284031 29.167784 55.194158 C 30.083706 57.100372 31.551529 60.329584 32.467451 62.49022 C 33.387287 64.646942 34.855111 68.306715 35.771033 70.749174 C 36.686955 73.195546 38.154778 77.336766 39.0707 80.104102 C 39.986622 82.871439 42.370367 90.692003 42.370367 90.692003 " transform="matrix(0.99797,0,0,-0.99797,43.832835,105.078204)"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph0-2" x="86.87927" y="20.991254"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-1" x="94.873009" y="20.991254"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-2" x="105.352272" y="20.991254"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph2-1" x="110.338549" y="17.382595"/>
+</g>
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(75%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -36.849048 73.700477 L 55.275472 73.700477 " transform="matrix(0.99797,0,0,-0.99797,43.832835,105.078204)"/>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph0-2" x="102.708071" y="41.646237"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-1" x="110.70181" y="41.646237"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-3" x="121.181073" y="41.646237"/>
+</g>
+<path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(39.99939%,39.99939%,39.99939%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M 36.851351 73.700477 L 36.851351 0.0000788443 " transform="matrix(0.99797,0,0,-0.99797,43.832835,105.078204)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-2" x="78.123082" y="114.998025"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(75%,0%,0%);fill-opacity:1;" d="M 82.03125 31.527344 C 82.03125 30.742188 81.394531 30.105469 80.609375 30.105469 C 79.824219 30.105469 79.1875 30.742188 79.1875 31.527344 C 79.1875 32.3125 79.824219 32.949219 80.609375 32.949219 C 81.394531 32.949219 82.03125 32.3125 82.03125 31.527344 Z M 82.03125 31.527344 "/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,75%);fill-opacity:1;" d="M 44.996094 86.691406 C 44.996094 86.046875 44.476562 85.527344 43.832031 85.527344 C 43.191406 85.527344 42.667969 86.046875 42.667969 86.691406 C 42.667969 87.332031 43.191406 87.855469 43.832031 87.855469 C 44.476562 87.855469 44.996094 87.332031 44.996094 86.691406 Z M 44.996094 86.691406 "/>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-4" x="35.349093" y="89.894091"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#h9663a8d588-glyph1-3" x="35.349093" y="34.730306"/>
+</g>
+</g>
+</svg>
+</span>
+</div></div></div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; 2]$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(2; +\infty)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$[2; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$[4; +\infty)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Từ đồ thị, đường thẳng $y = 4$ cắt đồ thị hàm số $y = 2^x$ tại điểm $(2; 4)$.<br>
+Phần đồ thị hàm số $y = 2^x$ nằm từ đường thẳng $y = 4$ trở lên ứng với $x \ge 2$.<br>
+Vậy tập nghiệm của bất phương trình $2^x \ge 4$ là $[2; +\infty)$.</div></section>
+<section class="cau" id="c28" data-n="28" data-loai="mc" data-muc="H" data-da="B"><header><span class="so">Câu 28</span><span class="muc mH" title="Mã ID: 1D6H4-6">Thông hiểu</span></header><div class="de">Anh Minh gửi tiết kiệm $50$ triệu đồng vào ngân hàng theo thể thức lãi kép kì hạn $1$ năm với lãi suất $7\%$/năm (lãi suất không đổi và không rút tiền trong suốt thời gian gửi). Hỏi sau ít nhất bao nhiêu năm anh Minh thu được tổng số tiền cả gốc lẫn lãi vượt quá $80$ triệu đồng?</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$6$ năm</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$7$ năm</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$8$ năm</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$9$ năm</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Sau $n$ năm ($n \in \mathbb{N}^*$), số tiền cả gốc lẫn lãi là $50\cdot(1 + 0{,}07)^n = 50\cdot 1{,}07^n$ (triệu đồng).<br>
+Yêu cầu bài toán tương đương:
+\[
+50\cdot 1{,}07^n &gt; 80 \Leftrightarrow 1{,}07^n &gt; 1{,}6 \Leftrightarrow n &gt; \log_{1{,}07}(1{,}6) \approx 6{,}94.
+\]
+Do $n \in \mathbb{N}^*$ nên giá trị nhỏ nhất là $n = 7$. Vậy sau ít nhất $7$ năm.</div></section>
+<section class="cau" id="c29" data-n="29" data-loai="mc" data-muc="V" data-da="C"><header><span class="so">Câu 29</span><span class="muc mV" title="Mã ID: 1D6V4-1">Vận dụng</span></header><div class="de">Phương trình $2^{x-1} = 3^{x^2-1}$ có hai nghiệm thực phân biệt $x_1$, $x_2$. Tổng $x_1 + x_2$ bằng</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$1 + \log_3 2$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$1 - \log_3 2$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\log_3 2$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\log_2 3$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Lấy lôgarit cơ số $3$ hai vế của phương trình, ta được:
+\begin{align*}
+(x - 1)\log_3 2 = x^2 - 1 &amp;\Leftrightarrow (x - 1)\log_3 2 = (x - 1)(x + 1) \\
+&amp;\Leftrightarrow (x - 1)(x + 1 - \log_3 2) = 0 \\
+&amp;\Leftrightarrow \hoac{&amp;x = 1\\&amp;x = \log_3 2 - 1.}
+\end{align*}
+Do đó tổng hai nghiệm là $x_1 + x_2 = 1 + (\log_3 2 - 1) = \log_3 2$.</div></section>
+<section class="cau" id="c30" data-n="30" data-loai="mc" data-muc="V" data-da="B"><header><span class="so">Câu 30</span><span class="muc mV" title="Mã ID: 1D6V4-1">Vận dụng</span></header><div class="de">Số nghiệm thực của phương trình $4^x + 6^x = 2\cdot 9^x$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$2$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$3$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Chia cả hai vế của phương trình cho $9^x &gt; 0$, ta được:
+\[
+\left(\dfrac{4}{9}\right)^x + \left(\dfrac{6}{9}\right)^x = 2 \Leftrightarrow \left(\dfrac{2}{3}\right)^{2x} + \left(\dfrac{2}{3}\right)^x - 2 = 0.
+\]
+Đặt $t = \left(\dfrac{2}{3}\right)^x$ ($t &gt; 0$), ta thu được:
+\[
+t^2 + t - 2 = 0 \Leftrightarrow \hoac{&amp;t = 1\quad(\text{nhận})\\&amp;t = -2\quad(\text{loại}).}
+\]
+Với $t = 1 \Rightarrow \left(\dfrac{2}{3}\right)^x = 1 \Leftrightarrow x = 0$.<br>
+Vậy phương trình có đúng $1$ nghiệm thực.</div></section>
+<section class="cau" id="c31" data-n="31" data-loai="mc" data-muc="V" data-da="D"><header><span class="so">Câu 31</span><span class="muc mV" title="Mã ID: 1D6V4-2">Vận dụng</span></header><div class="de">Tổng các nghiệm của phương trình $\log_2 x + \log_x 16 = 5$ bằng</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$5$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$10$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$17$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$18$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $x &gt; 0$ và $x \neq 1$.<br>
+Biến đổi phương trình theo cơ số $2$:
+\[
+\log_2 x + \dfrac{4}{\log_2 x} = 5.
+\]
+Đặt $t = \log_2 x$ ($t \neq 0$), ta có:
+\[
+t + \dfrac{4}{t} = 5 \Leftrightarrow t^2 - 5t + 4 = 0 \Leftrightarrow \hoac{&amp;t = 1\\&amp;t = 4} \Leftrightarrow \hoac{&amp;x = 2\\&amp;x = 16.}
+\]
+Cả hai nghiệm đều thỏa mãn điều kiện. Tổng các nghiệm là $2 + 16 = 18$.</div></section>
+<section class="cau" id="c32" data-n="32" data-loai="mc" data-muc="V" data-da="C"><header><span class="so">Câu 32</span><span class="muc mV" title="Mã ID: 1D6V4-2">Vận dụng</span></header><div class="de">Tập nghiệm của phương trình $\log_2(9 - 2^x) = 3 - x$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\{0\}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\{3\}$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\{0; 3\}$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\{1; 8\}$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $9 - 2^x &gt; 0 \Leftrightarrow 2^x &lt; 9$.<br>
+Mũ hóa cơ số $2$ hai vế của phương trình:
+\[
+9 - 2^x = 2^{3-x} \Leftrightarrow 9 - 2^x = \dfrac{8}{2^x} \Leftrightarrow \left(2^x\right)^2 - 9\cdot 2^x + 8 = 0.
+\]
+Đặt $t = 2^x$ ($0 &lt; t &lt; 9$), ta có:
+\[
+t^2 - 9t + 8 = 0 \Leftrightarrow \hoac{&amp;t = 1\quad(\text{nhận})\\&amp;t = 8\quad(\text{nhận}).}
+\]
+Suy ra $\hoac{&amp;2^x = 1\\&amp;2^x = 8} \Leftrightarrow \hoac{&amp;x = 0\\&amp;x = 3.}$ Vậy tập nghiệm là $\{0; 3\}$.</div></section>
+<section class="cau" id="c33" data-n="33" data-loai="mc" data-muc="V" data-da="B"><header><span class="so">Câu 33</span><span class="muc mV" title="Mã ID: 1D6V4-3">Vận dụng</span></header><div class="de">Tập nghiệm của bất phương trình $9^x - 4\cdot 3^x + 3 &lt; 0$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(1; 3)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(0; 1)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(-\infty; 0) \cup (1; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(0; 3)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 3^x$ ($t &gt; 0$). Bất phương trình trở thành:
+\[
+t^2 - 4t + 3 &lt; 0 \Leftrightarrow 1 &lt; t &lt; 3.
+\]
+Do đó $1 &lt; 3^x &lt; 3 \Leftrightarrow 0 &lt; x &lt; 1$. Vậy tập nghiệm là $(0; 1)$.</div></section>
+<section class="cau" id="c34" data-n="34" data-loai="mc" data-muc="V" data-da="C"><header><span class="so">Câu 34</span><span class="muc mV" title="Mã ID: 1D6V4-4">Vận dụng</span></header><div class="de">Số nghiệm nguyên của bất phương trình $\log_2^2 x - 5\log_2 x + 4 \le 0$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$4$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$14$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$15$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$16$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $x &gt; 0$.<br>
+Đặt $t = \log_2 x$, bất phương trình trở thành:
+\[
+t^2 - 5t + 4 \le 0 \Leftrightarrow 1 \le t \le 4 \Leftrightarrow 1 \le \log_2 x \le 4 \Leftrightarrow 2 \le x \le 16.
+\]
+Các số nguyên $x$ thỏa mãn là $x \in \{2; 3; \ldots; 16\}$, có $16 - 2 + 1 = 15$ nghiệm nguyên.</div></section>
+<section class="cau" id="c35" data-n="35" data-loai="mc" data-muc="V" data-da="C"><header><span class="so">Câu 35</span><span class="muc mV" title="Mã ID: 1D6V4-4">Vận dụng</span></header><div class="de">Tập nghiệm của bất phương trình $\log_3(x - 2) - \log_{\frac{1}{3}} x &gt; 1$ là</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; -1) \cup (3; +\infty)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(2; 3)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(3; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(2; +\infty)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $\heva{&amp;x - 2 &gt; 0\\&amp;x &gt; 0} \Leftrightarrow x &gt; 2$.<br>
+Vì $-\log_{\frac{1}{3}} x = \log_3 x$ nên bất phương trình trở thành:
+\begin{align*}
+\log_3(x - 2) + \log_3 x &gt; 1 &amp;\Leftrightarrow \log_3\!\left[x(x - 2)\right] &gt; 1 \\
+&amp;\Leftrightarrow x^2 - 2x &gt; 3 \Leftrightarrow x^2 - 2x - 3 &gt; 0 \Leftrightarrow \hoac{&amp;x &lt; -1\\&amp;x &gt; 3.}
+\end{align*}
+Kết hợp với điều kiện $x &gt; 2$, ta được tập nghiệm là $(3; +\infty)$.</div></section>
+<section class="cau" id="c36" data-n="36" data-loai="mc" data-muc="V" data-da="B"><header><span class="so">Câu 36</span><span class="muc mV" title="Mã ID: 1D6V4-5">Vận dụng</span></header><div class="de"><div class="kem"><div>
+Cho đồ thị hàm số $y = \log_2 x$ và đường thẳng $y = 3 - x$ cắt nhau tại điểm $M(2; 1)$ như hình vẽ bên. Tập nghiệm của bất phương trình $\log_2 x &lt; 3 - x$ là
+</div><div>
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:10.50em" viewBox="0 0 114.95 120.75" version="1.2">
+<defs>
+<g>
+<symbol overflow="visible" id="hf9e00205a7-glyph0-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph0-1">
+<path style="stroke:none;" d="M 3.3125 -3 C 3.375 -3.265625 3.609375 -4.171875 4.296875 -4.171875 C 4.359375 -4.171875 4.59375 -4.171875 4.796875 -4.046875 C 4.515625 -4 4.328125 -3.75 4.328125 -3.515625 C 4.328125 -3.34375 4.4375 -3.15625 4.703125 -3.15625 C 4.921875 -3.15625 5.234375 -3.34375 5.234375 -3.734375 C 5.234375 -4.25 4.65625 -4.390625 4.3125 -4.390625 C 3.734375 -4.390625 3.390625 -3.859375 3.265625 -3.640625 C 3.015625 -4.296875 2.484375 -4.390625 2.203125 -4.390625 C 1.15625 -4.390625 0.59375 -3.109375 0.59375 -2.859375 C 0.59375 -2.765625 0.703125 -2.765625 0.71875 -2.765625 C 0.796875 -2.765625 0.828125 -2.78125 0.84375 -2.875 C 1.1875 -3.921875 1.84375 -4.171875 2.171875 -4.171875 C 2.359375 -4.171875 2.71875 -4.078125 2.71875 -3.515625 C 2.71875 -3.203125 2.546875 -2.53125 2.171875 -1.140625 C 2.015625 -0.53125 1.671875 -0.109375 1.234375 -0.109375 C 1.171875 -0.109375 0.9375 -0.109375 0.734375 -0.234375 C 0.984375 -0.28125 1.203125 -0.5 1.203125 -0.78125 C 1.203125 -1.046875 0.984375 -1.125 0.828125 -1.125 C 0.53125 -1.125 0.28125 -0.859375 0.28125 -0.546875 C 0.28125 -0.09375 0.78125 0.109375 1.21875 0.109375 C 1.875 0.109375 2.234375 -0.59375 2.265625 -0.640625 C 2.390625 -0.28125 2.75 0.109375 3.34375 0.109375 C 4.359375 0.109375 4.921875 -1.171875 4.921875 -1.421875 C 4.921875 -1.515625 4.84375 -1.515625 4.8125 -1.515625 C 4.71875 -1.515625 4.703125 -1.484375 4.6875 -1.40625 C 4.359375 -0.34375 3.671875 -0.109375 3.359375 -0.109375 C 2.96875 -0.109375 2.8125 -0.421875 2.8125 -0.765625 C 2.8125 -0.984375 2.875 -1.203125 2.984375 -1.640625 Z M 3.3125 -3 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph0-2">
+<path style="stroke:none;" d="M 4.828125 -3.78125 C 4.875 -3.921875 4.875 -3.9375 4.875 -4.015625 C 4.875 -4.1875 4.734375 -4.28125 4.578125 -4.28125 C 4.484375 -4.28125 4.328125 -4.21875 4.234375 -4.078125 C 4.21875 -4.03125 4.140625 -3.71875 4.09375 -3.53125 C 4.03125 -3.28125 3.953125 -3.015625 3.890625 -2.75 L 3.453125 -0.953125 C 3.40625 -0.8125 2.984375 -0.109375 2.328125 -0.109375 C 1.8125 -0.109375 1.703125 -0.546875 1.703125 -0.921875 C 1.703125 -1.375 1.875 -1.984375 2.21875 -2.859375 C 2.375 -3.265625 2.421875 -3.375 2.421875 -3.578125 C 2.421875 -4.03125 2.09375 -4.390625 1.59375 -4.390625 C 0.65625 -4.390625 0.28125 -2.953125 0.28125 -2.859375 C 0.28125 -2.765625 0.390625 -2.765625 0.40625 -2.765625 C 0.5 -2.765625 0.515625 -2.78125 0.5625 -2.9375 C 0.828125 -3.875 1.234375 -4.171875 1.5625 -4.171875 C 1.65625 -4.171875 1.8125 -4.171875 1.8125 -3.859375 C 1.8125 -3.609375 1.71875 -3.34375 1.65625 -3.15625 C 1.25 -2.109375 1.078125 -1.546875 1.078125 -1.078125 C 1.078125 -0.1875 1.703125 0.109375 2.28125 0.109375 C 2.671875 0.109375 3.015625 -0.0625 3.296875 -0.34375 C 3.15625 0.171875 3.046875 0.671875 2.640625 1.1875 C 2.390625 1.53125 2 1.8125 1.546875 1.8125 C 1.40625 1.8125 0.96875 1.78125 0.796875 1.40625 C 0.953125 1.40625 1.078125 1.40625 1.21875 1.28125 C 1.328125 1.1875 1.421875 1.0625 1.421875 0.875 C 1.421875 0.5625 1.15625 0.53125 1.046875 0.53125 C 0.828125 0.53125 0.5 0.6875 0.5 1.171875 C 0.5 1.671875 0.9375 2.03125 1.546875 2.03125 C 2.578125 2.03125 3.59375 1.140625 3.875 0.015625 Z M 4.828125 -3.78125 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph0-3">
+<path style="stroke:none;" d="M 7.359375 -4.328125 C 7.359375 -5.9375 6.296875 -7 4.8125 -7 C 2.671875 -7 0.484375 -4.75 0.484375 -2.4375 C 0.484375 -0.78125 1.59375 0.21875 3.03125 0.21875 C 5.140625 0.21875 7.359375 -1.953125 7.359375 -4.328125 Z M 3.09375 -0.046875 C 2.109375 -0.046875 1.40625 -0.84375 1.40625 -2.15625 C 1.40625 -2.59375 1.546875 -4.046875 2.3125 -5.203125 C 3 -6.234375 3.96875 -6.75 4.765625 -6.75 C 5.578125 -6.75 6.46875 -6.203125 6.46875 -4.71875 C 6.46875 -4 6.203125 -2.453125 5.21875 -1.234375 C 4.734375 -0.625 3.921875 -0.046875 3.09375 -0.046875 Z M 3.09375 -0.046875 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph0-4">
+<path style="stroke:none;" d="M 9.203125 -6.015625 C 9.296875 -6.375 9.3125 -6.484375 10.0625 -6.484375 C 10.28125 -6.484375 10.375 -6.484375 10.375 -6.671875 C 10.375 -6.78125 10.28125 -6.78125 10.109375 -6.78125 L 8.796875 -6.78125 C 8.53125 -6.78125 8.53125 -6.78125 8.40625 -6.59375 L 4.78125 -0.9375 L 4 -6.5625 C 3.96875 -6.78125 3.953125 -6.78125 3.703125 -6.78125 L 2.328125 -6.78125 C 2.140625 -6.78125 2.03125 -6.78125 2.03125 -6.59375 C 2.03125 -6.484375 2.125 -6.484375 2.328125 -6.484375 C 2.453125 -6.484375 2.640625 -6.46875 2.75 -6.453125 C 2.90625 -6.4375 2.96875 -6.40625 2.96875 -6.296875 C 2.96875 -6.265625 2.96875 -6.234375 2.9375 -6.109375 L 1.671875 -1.046875 C 1.5625 -0.65625 1.40625 -0.34375 0.59375 -0.3125 C 0.546875 -0.3125 0.421875 -0.296875 0.421875 -0.125 C 0.421875 -0.03125 0.484375 0 0.5625 0 C 0.875 0 1.21875 -0.03125 1.546875 -0.03125 C 1.890625 -0.03125 2.25 0 2.578125 0 C 2.625 0 2.75 0 2.75 -0.203125 C 2.75 -0.3125 2.640625 -0.3125 2.578125 -0.3125 C 2 -0.3125 1.890625 -0.515625 1.890625 -0.75 C 1.890625 -0.8125 1.90625 -0.859375 1.9375 -0.96875 L 3.296875 -6.390625 L 4.15625 -0.234375 C 4.171875 -0.109375 4.1875 0 4.296875 0 C 4.40625 0 4.46875 -0.109375 4.515625 -0.171875 L 8.53125 -6.46875 L 8.546875 -6.46875 L 7.125 -0.78125 C 7.03125 -0.390625 7 -0.3125 6.21875 -0.3125 C 6.046875 -0.3125 5.9375 -0.3125 5.9375 -0.125 C 5.9375 0 6.0625 0 6.09375 0 C 6.375 0 7.046875 -0.03125 7.328125 -0.03125 C 7.734375 -0.03125 8.15625 0 8.5625 0 C 8.625 0 8.75 0 8.75 -0.203125 C 8.75 -0.3125 8.671875 -0.3125 8.484375 -0.3125 C 8.109375 -0.3125 7.828125 -0.3125 7.828125 -0.484375 C 7.828125 -0.53125 7.828125 -0.546875 7.875 -0.71875 Z M 9.203125 -6.015625 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph1-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph1-1">
+<path style="stroke:none;" d="M 6.828125 -3.25 C 6.96875 -3.25 7.171875 -3.25 7.171875 -3.453125 C 7.171875 -3.640625 6.96875 -3.640625 6.84375 -3.640625 L 0.890625 -3.640625 C 0.75 -3.640625 0.5625 -3.640625 0.5625 -3.453125 C 0.5625 -3.25 0.75 -3.25 0.890625 -3.25 Z M 6.84375 -1.328125 C 6.96875 -1.328125 7.171875 -1.328125 7.171875 -1.515625 C 7.171875 -1.71875 6.96875 -1.71875 6.828125 -1.71875 L 0.890625 -1.71875 C 0.75 -1.71875 0.5625 -1.71875 0.5625 -1.515625 C 0.5625 -1.328125 0.75 -1.328125 0.890625 -1.328125 Z M 6.84375 -1.328125 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph1-2">
+<path style="stroke:none;" d="M 2.875 -3.5 C 3.703125 -3.765625 4.265625 -4.46875 4.265625 -5.25 C 4.265625 -6.0625 3.40625 -6.625 2.4375 -6.625 C 1.4375 -6.625 0.6875 -6.015625 0.6875 -5.265625 C 0.6875 -4.9375 0.90625 -4.75 1.1875 -4.75 C 1.5 -4.75 1.703125 -4.96875 1.703125 -5.25 C 1.703125 -5.75 1.234375 -5.75 1.078125 -5.75 C 1.390625 -6.234375 2.046875 -6.375 2.40625 -6.375 C 2.8125 -6.375 3.359375 -6.15625 3.359375 -5.25 C 3.359375 -5.140625 3.34375 -4.5625 3.078125 -4.125 C 2.78125 -3.640625 2.4375 -3.625 2.203125 -3.609375 C 2.109375 -3.59375 1.875 -3.578125 1.8125 -3.578125 C 1.734375 -3.5625 1.65625 -3.5625 1.65625 -3.453125 C 1.65625 -3.34375 1.734375 -3.34375 1.890625 -3.34375 L 2.328125 -3.34375 C 3.15625 -3.34375 3.515625 -2.671875 3.515625 -1.703125 C 3.515625 -0.34375 2.828125 -0.0625 2.390625 -0.0625 C 1.96875 -0.0625 1.21875 -0.234375 0.875 -0.8125 C 1.21875 -0.765625 1.53125 -0.984375 1.53125 -1.359375 C 1.53125 -1.71875 1.265625 -1.921875 0.96875 -1.921875 C 0.734375 -1.921875 0.421875 -1.78125 0.421875 -1.34375 C 0.421875 -0.4375 1.34375 0.21875 2.421875 0.21875 C 3.640625 0.21875 4.546875 -0.6875 4.546875 -1.703125 C 4.546875 -2.515625 3.921875 -3.296875 2.875 -3.5 Z M 2.875 -3.5 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph1-3">
+<path style="stroke:none;" d="M 1.265625 -0.765625 L 2.3125 -1.78125 C 3.859375 -3.15625 4.46875 -3.703125 4.46875 -4.6875 C 4.46875 -5.828125 3.5625 -6.625 2.359375 -6.625 C 1.234375 -6.625 0.5 -5.703125 0.5 -4.8125 C 0.5 -4.265625 1 -4.265625 1.03125 -4.265625 C 1.1875 -4.265625 1.546875 -4.375 1.546875 -4.796875 C 1.546875 -5.046875 1.359375 -5.3125 1.015625 -5.3125 C 0.9375 -5.3125 0.921875 -5.3125 0.890625 -5.296875 C 1.109375 -5.9375 1.65625 -6.3125 2.21875 -6.3125 C 3.125 -6.3125 3.5625 -5.5 3.5625 -4.6875 C 3.5625 -3.890625 3.0625 -3.109375 2.515625 -2.5 L 0.609375 -0.375 C 0.5 -0.265625 0.5 -0.234375 0.5 0 L 4.1875 0 L 4.46875 -1.734375 L 4.21875 -1.734375 C 4.15625 -1.4375 4.09375 -1 4 -0.84375 C 3.921875 -0.765625 3.265625 -0.765625 3.046875 -0.765625 Z M 1.265625 -0.765625 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph1-4">
+<path style="stroke:none;" d="M 2.921875 -6.359375 C 2.921875 -6.59375 2.921875 -6.625 2.6875 -6.625 C 2.078125 -5.984375 1.203125 -5.984375 0.890625 -5.984375 L 0.890625 -5.671875 C 1.078125 -5.671875 1.671875 -5.671875 2.1875 -5.9375 L 2.1875 -0.78125 C 2.1875 -0.421875 2.15625 -0.3125 1.265625 -0.3125 L 0.9375 -0.3125 L 0.9375 0 C 1.296875 -0.03125 2.15625 -0.03125 2.546875 -0.03125 C 2.953125 -0.03125 3.8125 -0.03125 4.15625 0 L 4.15625 -0.3125 L 3.84375 -0.3125 C 2.953125 -0.3125 2.921875 -0.421875 2.921875 -0.78125 Z M 2.921875 -6.359375 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph2-0">
+<path style="stroke:none;" d="M 1.375 0 L 1.375 -6.21875 L 6.34375 -6.21875 L 6.34375 0 Z M 1.53125 -0.15625 L 6.1875 -0.15625 L 6.1875 -6.0625 L 1.53125 -6.0625 Z M 1.53125 -0.15625 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph2-1">
+<path style="stroke:none;" d="M 1.84375 -6.90625 L 1.84375 -1 C 1.84375 -0.726562 1.859375 -0.546875 1.890625 -0.453125 C 1.929688 -0.359375 1.992188 -0.285156 2.078125 -0.234375 C 2.171875 -0.191406 2.332031 -0.171875 2.5625 -0.171875 L 2.5625 0 L 0.375 0 L 0.375 -0.171875 C 0.582031 -0.171875 0.722656 -0.191406 0.796875 -0.234375 C 0.867188 -0.273438 0.925781 -0.34375 0.96875 -0.4375 C 1.007812 -0.539062 1.03125 -0.726562 1.03125 -1 L 1.03125 -5.046875 C 1.03125 -5.546875 1.019531 -5.851562 1 -5.96875 C 0.976562 -6.082031 0.941406 -6.160156 0.890625 -6.203125 C 0.835938 -6.242188 0.773438 -6.265625 0.703125 -6.265625 C 0.617188 -6.265625 0.507812 -6.238281 0.375 -6.1875 L 0.296875 -6.359375 L 1.625 -6.90625 Z M 1.84375 -6.90625 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph2-2">
+<path style="stroke:none;" d="M 2.484375 -4.578125 C 3.160156 -4.578125 3.703125 -4.320312 4.109375 -3.8125 C 4.453125 -3.375 4.625 -2.875 4.625 -2.3125 C 4.625 -1.90625 4.523438 -1.5 4.328125 -1.09375 C 4.140625 -0.6875 3.878906 -0.378906 3.546875 -0.171875 C 3.210938 0.0351562 2.84375 0.140625 2.4375 0.140625 C 1.757812 0.140625 1.222656 -0.128906 0.828125 -0.671875 C 0.492188 -1.117188 0.328125 -1.617188 0.328125 -2.171875 C 0.328125 -2.585938 0.425781 -2.992188 0.625 -3.390625 C 0.832031 -3.796875 1.101562 -4.09375 1.4375 -4.28125 C 1.769531 -4.476562 2.117188 -4.578125 2.484375 -4.578125 Z M 2.328125 -4.265625 C 2.160156 -4.265625 1.988281 -4.210938 1.8125 -4.109375 C 1.644531 -4.003906 1.503906 -3.820312 1.390625 -3.5625 C 1.285156 -3.3125 1.234375 -2.988281 1.234375 -2.59375 C 1.234375 -1.9375 1.363281 -1.375 1.625 -0.90625 C 1.882812 -0.4375 2.222656 -0.203125 2.640625 -0.203125 C 2.953125 -0.203125 3.207031 -0.332031 3.40625 -0.59375 C 3.613281 -0.851562 3.71875 -1.300781 3.71875 -1.9375 C 3.71875 -2.71875 3.550781 -3.335938 3.21875 -3.796875 C 2.988281 -4.109375 2.691406 -4.265625 2.328125 -4.265625 Z M 2.328125 -4.265625 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph2-3">
+<path style="stroke:none;" d="M 1.5 -1.625 C 1.226562 -1.75 1.019531 -1.929688 0.875 -2.171875 C 0.726562 -2.410156 0.65625 -2.675781 0.65625 -2.96875 C 0.65625 -3.40625 0.820312 -3.78125 1.15625 -4.09375 C 1.488281 -4.414062 1.910156 -4.578125 2.421875 -4.578125 C 2.847656 -4.578125 3.21875 -4.472656 3.53125 -4.265625 L 4.46875 -4.265625 C 4.601562 -4.265625 4.679688 -4.257812 4.703125 -4.25 C 4.734375 -4.238281 4.753906 -4.226562 4.765625 -4.21875 C 4.785156 -4.1875 4.796875 -4.132812 4.796875 -4.0625 C 4.796875 -3.976562 4.785156 -3.914062 4.765625 -3.875 C 4.753906 -3.863281 4.734375 -3.851562 4.703125 -3.84375 C 4.679688 -3.832031 4.601562 -3.828125 4.46875 -3.828125 L 3.890625 -3.828125 C 4.066406 -3.597656 4.15625 -3.300781 4.15625 -2.9375 C 4.15625 -2.519531 4 -2.164062 3.6875 -1.875 C 3.375 -1.582031 2.945312 -1.4375 2.40625 -1.4375 C 2.1875 -1.4375 1.960938 -1.46875 1.734375 -1.53125 C 1.597656 -1.40625 1.503906 -1.296875 1.453125 -1.203125 C 1.398438 -1.109375 1.375 -1.03125 1.375 -0.96875 C 1.375 -0.914062 1.398438 -0.863281 1.453125 -0.8125 C 1.503906 -0.757812 1.609375 -0.722656 1.765625 -0.703125 C 1.859375 -0.679688 2.085938 -0.671875 2.453125 -0.671875 C 3.109375 -0.648438 3.535156 -0.625 3.734375 -0.59375 C 4.035156 -0.550781 4.273438 -0.4375 4.453125 -0.25 C 4.640625 -0.0703125 4.734375 0.144531 4.734375 0.40625 C 4.734375 0.769531 4.5625 1.113281 4.21875 1.4375 C 3.707031 1.90625 3.046875 2.140625 2.234375 2.140625 C 1.617188 2.140625 1.09375 2 0.65625 1.71875 C 0.414062 1.5625 0.296875 1.394531 0.296875 1.21875 C 0.296875 1.132812 0.3125 1.054688 0.34375 0.984375 C 0.40625 0.867188 0.519531 0.703125 0.6875 0.484375 C 0.707031 0.453125 0.875 0.28125 1.1875 -0.03125 C 1.019531 -0.132812 0.898438 -0.222656 0.828125 -0.296875 C 0.753906 -0.378906 0.71875 -0.472656 0.71875 -0.578125 C 0.71875 -0.691406 0.765625 -0.820312 0.859375 -0.96875 C 0.953125 -1.125 1.164062 -1.34375 1.5 -1.625 Z M 2.34375 -4.34375 C 2.101562 -4.34375 1.898438 -4.242188 1.734375 -4.046875 C 1.578125 -3.859375 1.5 -3.566406 1.5 -3.171875 C 1.5 -2.660156 1.609375 -2.265625 1.828125 -1.984375 C 1.992188 -1.773438 2.207031 -1.671875 2.46875 -1.671875 C 2.71875 -1.671875 2.921875 -1.757812 3.078125 -1.9375 C 3.234375 -2.125 3.3125 -2.414062 3.3125 -2.8125 C 3.3125 -3.320312 3.203125 -3.722656 2.984375 -4.015625 C 2.816406 -4.234375 2.601562 -4.34375 2.34375 -4.34375 Z M 1.453125 0 C 1.296875 0.164062 1.175781 0.316406 1.09375 0.453125 C 1.019531 0.597656 0.984375 0.734375 0.984375 0.859375 C 0.984375 1.015625 1.078125 1.148438 1.265625 1.265625 C 1.585938 1.460938 2.054688 1.5625 2.671875 1.5625 C 3.253906 1.5625 3.679688 1.457031 3.953125 1.25 C 4.234375 1.050781 4.375 0.832031 4.375 0.59375 C 4.375 0.425781 4.289062 0.304688 4.125 0.234375 C 3.957031 0.160156 3.625 0.117188 3.125 0.109375 C 2.394531 0.0859375 1.835938 0.0507812 1.453125 0 Z M 1.453125 0 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph3-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph3-1">
+<path style="stroke:none;" d="M 3.515625 -1.265625 L 3.28125 -1.265625 C 3.25 -1.109375 3.1875 -0.703125 3.09375 -0.625 C 3.03125 -0.59375 2.5 -0.59375 2.40625 -0.59375 L 1.125 -0.59375 C 1.859375 -1.234375 2.09375 -1.4375 2.515625 -1.765625 C 3.03125 -2.171875 3.515625 -2.59375 3.515625 -3.265625 C 3.515625 -4.109375 2.78125 -4.609375 1.890625 -4.609375 C 1.015625 -4.609375 0.4375 -4.015625 0.4375 -3.375 C 0.4375 -3.015625 0.734375 -2.984375 0.8125 -2.984375 C 0.96875 -2.984375 1.171875 -3.09375 1.171875 -3.34375 C 1.171875 -3.484375 1.125 -3.71875 0.765625 -3.71875 C 0.984375 -4.21875 1.453125 -4.359375 1.78125 -4.359375 C 2.46875 -4.359375 2.84375 -3.828125 2.84375 -3.265625 C 2.84375 -2.65625 2.40625 -2.171875 2.1875 -1.921875 L 0.5 -0.265625 C 0.4375 -0.203125 0.4375 -0.1875 0.4375 0 L 3.296875 0 Z M 3.515625 -1.265625 "/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph4-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf9e00205a7-glyph4-1">
+<path style="stroke:none;" d="M 6.546875 -2.28125 C 6.71875 -2.28125 6.890625 -2.28125 6.890625 -2.484375 C 6.890625 -2.6875 6.71875 -2.6875 6.546875 -2.6875 L 1.171875 -2.6875 C 1 -2.6875 0.828125 -2.6875 0.828125 -2.484375 C 0.828125 -2.28125 1 -2.28125 1.171875 -2.28125 Z M 6.546875 -2.28125 "/>
+</symbol>
+</g>
+<clipPath id="hf9e00205a7-clip1">
+  <path d="M 87 65 L 114.804688 65 L 114.804688 92 L 87 92 Z M 87 65 "/>
+</clipPath>
+<clipPath id="hf9e00205a7-clip2">
+  <path d="M 6 21 L 114.804688 21 L 114.804688 120.5 L 6 120.5 Z M 6 21 "/>
+</clipPath>
+<clipPath id="hf9e00205a7-clip3">
+  <path d="M 0.09375 3 L 110 3 L 110 113 L 0.09375 113 Z M 0.09375 3 "/>
+</clipPath>
+</defs>
+<g id="hf9e00205a7-surface1">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -11.567371 0.000729296 L 82.631161 0.000729296 " transform="matrix(0.997934,0,0,-0.997934,17.762221,78.649165)"/>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 103.191406 78.648438 L 99.046875 77.082031 L 100.421875 78.648438 L 99.046875 80.214844 Z M 103.191406 78.648438 "/>
+<g clip-path="url(#hf9e00205a7-clip1)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.441217 0.000729296 L 1.288105 1.570379 L 2.665952 0.000729296 L 1.288105 -1.56892 Z M 5.441217 0.000729296 " transform="matrix(0.997934,0,0,-0.997934,97.761431,78.649165)"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-1" x="101.481888" y="86.641618"/>
+</g>
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -0.000503364 -38.55158 L -0.000503364 65.280135 " transform="matrix(0.997934,0,0,-0.997934,17.762221,78.649165)"/>
+<path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.442036 0.000503364 L 1.28501 1.570153 L 2.662857 0.000503364 L 1.28501 -1.569146 Z M 5.442036 0.000503364 " transform="matrix(0,-0.997934,-0.997934,0,17.762221,15.962042)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-2" x="8.819736" y="10.574107"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-3" x="6.389767" y="88.955826"/>
+</g>
+<g clip-path="url(#hf9e00205a7-clip2)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:1.19553;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,75%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.397368 -35.400539 C 5.397368 -35.400539 7.671598 -25.606866 8.544495 -22.624141 C 9.417393 -19.641416 10.818725 -16.028483 11.695537 -13.899083 C 12.568434 -11.769683 13.969767 -8.931789 14.842664 -7.27211 C 15.715562 -5.608516 17.116894 -3.2834 17.989792 -1.92121 C 18.862689 -0.555107 20.264022 1.405976 21.136919 2.56462 C 22.013731 3.723264 23.415063 5.422087 24.287961 6.424157 C 25.160858 7.430142 26.562191 8.925419 27.435088 9.813973 C 28.307985 10.702528 29.709318 12.037317 30.582215 12.835842 C 31.459027 13.634367 32.856445 14.839983 33.733257 15.560221 C 34.606154 16.284373 36.007487 17.380388 36.880384 18.037996 C 37.753282 18.699519 39.154614 19.713333 40.027512 20.323969 C 40.900409 20.930692 42.301742 21.862304 43.174639 22.425969 C 44.051451 22.989633 45.452783 23.858616 46.325681 24.383137 C 47.198578 24.911573 48.599911 25.721841 49.472808 26.215047 C 50.345705 26.70434 51.747038 27.467635 52.619935 27.929527 C 53.496747 28.391419 54.89808 29.107743 55.770977 29.546149 C 56.643874 29.98064 58.045207 30.65782 58.918104 31.07274 C 59.791002 31.483746 61.192334 32.125697 62.065232 32.517131 C 62.938129 32.912479 64.339462 33.523115 65.216273 33.894977 C 66.089171 34.270754 67.490503 34.850076 68.363401 35.206281 C 69.236298 35.562485 70.637631 36.118321 71.510528 36.454954 C 72.383425 36.795502 73.784758 37.327851 74.657655 37.652741 C 75.534467 37.981546 76.9358 38.494324 77.808697 38.807471 C 78.681594 39.120618 80.955824 39.9074 80.955824 39.9074 " transform="matrix(0.997934,0,0,-0.997934,17.762221,78.649165)"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-2" x="65.515353" y="33.060552"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-1" x="73.507806" y="33.060552"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph2-1" x="84.002079" y="33.060552"/>
+  <use xlink:href="#hf9e00205a7-glyph2-2" x="86.765959" y="33.060552"/>
+  <use xlink:href="#hf9e00205a7-glyph2-3" x="91.736967" y="33.060552"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph3-1" x="96.706775" y="35.703081"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-1" x="102.82411" y="33.060552"/>
+</g>
+<g clip-path="url(#hf9e00205a7-clip3)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(75%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -5.78198 63.608713 L 80.955824 -23.129091 " transform="matrix(0.997934,0,0,-0.997934,17.762221,78.649165)"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-2" x="24.159975" y="20.293983"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-1" x="32.152428" y="20.293983"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-2" x="42.631313" y="20.293983"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph4-1" x="49.827833" y="20.293983"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-1" x="59.76925" y="20.293983"/>
+</g>
+<path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(39.99939%,39.99939%,39.99939%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M 38.551806 19.274927 L 38.551806 0.000729296 " transform="matrix(0.997934,0,0,-0.997934,17.762221,78.649165)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-3" x="53.748715" y="88.568628"/>
+</g>
+<path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(39.99939%,39.99939%,39.99939%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M 38.551806 19.274927 L -0.000503364 19.274927 " transform="matrix(0.997934,0,0,-0.997934,17.762221,78.649165)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-4" x="9.278785" y="62.617357"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(75%,0%,0%);fill-opacity:1;" d="M 57.722656 59.414062 C 57.722656 58.59375 57.054688 57.925781 56.234375 57.925781 C 55.414062 57.925781 54.746094 58.59375 54.746094 59.414062 C 54.746094 60.234375 55.414062 60.902344 56.234375 60.902344 C 57.054688 60.902344 57.722656 60.234375 57.722656 59.414062 Z M 57.722656 59.414062 "/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph0-4" x="59.746298" y="55.901262"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,75%);fill-opacity:1;" d="M 38.078125 78.648438 C 38.078125 78.050781 37.59375 77.566406 36.996094 77.566406 C 36.402344 77.566406 35.917969 78.050781 35.917969 78.648438 C 35.917969 79.246094 36.402344 79.730469 36.996094 79.730469 C 37.59375 79.730469 38.078125 79.246094 38.078125 78.648438 Z M 38.078125 78.648438 "/>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-4" x="34.512541" y="88.568628"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(75%,0%,0%);fill-opacity:1;" d="M 76.550781 78.648438 C 76.550781 78.050781 76.066406 77.566406 75.46875 77.566406 C 74.871094 77.566406 74.386719 78.050781 74.386719 78.648438 C 74.386719 79.246094 74.871094 79.730469 75.46875 79.730469 C 76.066406 79.730469 76.550781 79.246094 76.550781 78.648438 Z M 76.550781 78.648438 "/>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf9e00205a7-glyph1-2" x="72.98389" y="88.568628"/>
+</g>
+</g>
+</svg>
+</span>
+</div></div></div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$(-\infty; 2)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$(0; 2)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$(2; +\infty)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$(1; 2)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định của bất phương trình là $x &gt; 0$.<br>
+Từ đồ thị, trên $(0; +\infty)$, đồ thị hàm số $y = \log_2 x$ nằm phía dưới đường thẳng $y = 3 - x$ khi và chỉ khi $0 &lt; x &lt; 2$.<br>
+Vậy tập nghiệm của bất phương trình là $(0; 2)$.</div></section>
+<section class="cau" id="c37" data-n="37" data-loai="mc" data-muc="V" data-da="B"><header><span class="so">Câu 37</span><span class="muc mV" title="Mã ID: 1D6V4-6">Vận dụng</span></header><div class="de">Biết mức cường độ âm $L$ (đo bằng dB) được tính theo công thức $L = 10\log\dfrac{I}{I_0}$, trong đó $I$ là cường độ âm ($\text{W/m}^2$) và $I_0 = 10^{-12}\;\text{W/m}^2$. Khi mức cường độ âm trên một tuyến phố thay đổi trong đoạn $[60; 80]$ (dB) thì cường độ âm $I$ thay đổi trong đoạn nào sau đây?</div><div class="pa cot2" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\left[10^{-8}; 10^{-6}\right]\;(\text{W/m}^2)$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\left[10^{-6}; 10^{-4}\right]\;(\text{W/m}^2)$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\left[10^{6}; 10^{8}\right]\;(\text{W/m}^2)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\left[10^{-5}; 10^{-3}\right]\;(\text{W/m}^2)$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo giả thiết, ta có:
+\[
+60 \le 10\log\dfrac{I}{I_0} \le 80 \Leftrightarrow 6 \le \log\dfrac{I}{10^{-12}} \le 8 \Leftrightarrow 10^6 \le \dfrac{I}{10^{-12}} \le 10^8 \Leftrightarrow 10^{-6} \le I \le 10^{-4}.
+\]
+Vậy cường độ âm $I$ thay đổi trong đoạn $\left[10^{-6}; 10^{-4}\right]\;(\text{W/m}^2)$.</div></section>
+<section class="cau" id="c38" data-n="38" data-loai="mc" data-muc="C" data-da="C"><header><span class="so">Câu 38</span><span class="muc mC" title="Mã ID: 1D6C4-4">Vận dụng cao</span></header><div class="de">Tìm giá trị của tham số thực $m$ để phương trình $4^x - 2m\cdot 2^x + m + 6 = 0$ có hai nghiệm thực phân biệt $x_1$, $x_2$ thỏa mãn $x_1 + x_2 = 4$.</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$m = 4$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$m = 8$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$m = 10$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$m = 16$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 2^x$ ($t &gt; 0$), phương trình trở thành:
+\[
+t^2 - 2mt + m + 6 = 0. \qquad (*)
+\]
+Phương trình ban đầu có hai nghiệm thực phân biệt $x_1, x_2$ khi và chỉ khi $(*)$ có hai nghiệm dương phân biệt $t_1, t_2$:
+\[
+\heva{&amp;\Delta' = m^2 - m - 6 &gt; 0\\&amp;S = 2m &gt; 0\\&amp;P = m + 6 &gt; 0} \Leftrightarrow m &gt; 3.
+\]
+Khi đó $t_1 t_2 = 2^{x_1}\cdot 2^{x_2} = 2^{x_1+x_2} = 2^4 = 16$.<br>
+Theo định lí Viète, $t_1 t_2 = m + 6$, suy ra $m + 6 = 16 \Leftrightarrow m = 10$ (thỏa mãn $m &gt; 3$).</div></section>
+<section class="cau" id="c39" data-n="39" data-loai="mc" data-muc="C" data-da="B"><header><span class="so">Câu 39</span><span class="muc mC" title="Mã ID: 1D6C4-5">Vận dụng cao</span></header><div class="de">Có bao nhiêu giá trị nguyên của tham số $m \in [-10; 10]$ để bất phương trình $9^x - 2\cdot 3^x + m \ge 0$ nghiệm đúng với mọi $x \in \mathbb{R}$?</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$9$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$10$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$11$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$12$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 3^x$ ($t &gt; 0$). Bất phương trình nghiệm đúng với mọi $x \in \mathbb{R}$ khi và chỉ khi:
+\[
+t^2 - 2t + m \ge 0,\; \forall t &gt; 0 \Leftrightarrow m \ge -t^2 + 2t,\; \forall t &gt; 0.
+\]
+Xét $g(t) = -t^2 + 2t = 1 - (t - 1)^2 \le 1$ với mọi $t &gt; 0$, dấu bằng xảy ra tại $t = 1 &gt; 0$.<br>
+Do đó bất phương trình nghiệm đúng với mọi $x \in \mathbb{R}$ khi và chỉ khi $m \ge 1$.<br>
+Vì $m \in \mathbb{Z}$ và $m \in [-10; 10]$ nên $m \in \{1; 2; \ldots; 10\}$, có $10$ giá trị.</div></section>
+<section class="cau" id="c40" data-n="40" data-loai="mc" data-muc="C" data-da="C"><header><span class="so">Câu 40</span><span class="muc mC" title="Mã ID: 1D6C4-5">Vận dụng cao</span></header><div class="de">Có bao nhiêu giá trị nguyên của tham số $m \in [1; 100]$ để bất phương trình $\left(2^x - m\right)\left(2^x - 16\right) &lt; 0$ có đúng $2$ nghiệm nguyên?</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$2$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$36$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$38$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$39$</span></button></div><div class="cc"><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Xét ba trường hợp của $m \in [1; 100]$:
+<ul><li>Nếu $m = 16$: bất phương trình trở thành $(2^x - 16)^2 &lt; 0$ (vô nghiệm).
+  </li><li>Nếu $1 \le m &lt; 16$: bất phương trình tương đương $m &lt; 2^x &lt; 16 \Leftrightarrow \log_2 m &lt; x &lt; 4$.<br>
+  Để có đúng $2$ nghiệm nguyên (là $x = 3$ và $x = 2$), ta cần:
+  \[
+  1 \le \log_2 m &lt; 2 \Leftrightarrow 2 \le m &lt; 4 \Rightarrow m \in \{2; 3\} \quad (\text{có } 2 \text{ giá trị}).
+  \]
+  </li><li>Nếu $16 &lt; m \le 100$: bất phương trình tương đương $16 &lt; 2^x &lt; m \Leftrightarrow 4 &lt; x &lt; \log_2 m$.<br>
+  Để có đúng $2$ nghiệm nguyên (là $x = 5$ và $x = 6$), ta cần:
+  \[
+  6 &lt; \log_2 m \le 7 \Leftrightarrow 64 &lt; m \le 128.
+  \]
+  Kết hợp $m \in [1; 100]$ nguyên, ta được $m \in \{65; 66; \ldots; 100\}$, có $100 - 65 + 1 = 36$ giá trị.
+</li></ul>
+Tổng cộng có $2 + 36 = 38$ giá trị nguyên của $m$ thỏa mãn.</div></section>
+<h2 class="phan">PHẦN II. Trắc nghiệm đúng/sai</h2>
+<section class="cau" id="c41" data-n="41" data-loai="tf" data-muc="N" data-da="DDSD"><header><span class="so">Câu 1</span><span class="muc mN" title="Mã ID: 1D6N4-1">Nhận biết</span></header><div class="de">Cho phương trình $2^{x^2-3x} = 16$. Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Phương trình xác định với mọi $x \in \mathbb{R}$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Phương trình đã cho tương đương với $x^2 - 3x = 4$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Phương trình đã cho có hai nghiệm đều là số dương</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Tổng bình phương các nghiệm của phương trình bằng $17$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Biểu thức $2^{x^2-3x}$ xác định với mọi $x \in \mathbb{R}$.
+  </li><li><b>Đúng.</b> Ta có $2^{x^2-3x} = 16 \Leftrightarrow 2^{x^2-3x} = 2^4 \Leftrightarrow x^2 - 3x = 4$.
+  </li><li><b>Sai.</b> Giải $x^2 - 3x - 4 = 0 \Leftrightarrow \hoac{&amp;x = -1\\&amp;x = 4.}$ Phương trình có một nghiệm âm ($x = -1$) và một nghiệm dương ($x = 4$).
+  </li><li><b>Đúng.</b> Tổng bình phương hai nghiệm là $(-1)^2 + 4^2 = 1 + 16 = 17$.
+</li></ol></div></section>
+<section class="cau" id="c42" data-n="42" data-loai="tf" data-muc="N" data-da="DSDD"><header><span class="so">Câu 2</span><span class="muc mN" title="Mã ID: 1D6N4-4">Nhận biết</span></header><div class="de">Cho bất phương trình $\log_{\frac{1}{2}}(x - 2) \ge -3$. Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Điều kiện xác định của bất phương trình là $x &gt; 2$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Bất phương trình tương đương với $x - 2 \ge 8$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Tập nghiệm của bất phương trình là $S = (2; 10]$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Bất phương trình đã cho có đúng $8$ nghiệm nguyên</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Biểu thức dưới dấu lôgarit phải dương: $x - 2 &gt; 0 \Leftrightarrow x &gt; 2$.
+  </li><li><b>Sai.</b> Vì cơ số $0 &lt; \dfrac{1}{2} &lt; 1$ nên khi bỏ lôgarit phải đảo chiều: $x - 2 \le \left(\dfrac{1}{2}\right)^{-3} = 8$.
+  </li><li><b>Đúng.</b> Kết hợp $x &gt; 2$ và $x - 2 \le 8 \Leftrightarrow x \le 10$, ta được $S = (2; 10]$.
+  </li><li><b>Đúng.</b> Các nghiệm nguyên là $x \in \{3; 4; 5; 6; 7; 8; 9; 10\}$, gồm $8$ nghiệm nguyên.
+</li></ol></div></section>
+<section class="cau" id="c43" data-n="43" data-loai="tf" data-muc="H" data-da="DDSD"><header><span class="so">Câu 3</span><span class="muc mH" title="Mã ID: 1D6H4-2">Thông hiểu</span></header><div class="de">Cho phương trình $\log_3(x^2 - 2x) = 1$. Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Điều kiện xác định của phương trình là $x \in (-\infty; 0) \cup (2; +\infty)$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Tập nghiệm của phương trình là $S = \{-1; 3\}$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Tích các nghiệm của phương trình bằng $3$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Phương trình có đúng một nghiệm lớn hơn $1$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Điều kiện xác định: $x^2 - 2x &gt; 0 \Leftrightarrow \hoac{&amp;x &lt; 0\\&amp;x &gt; 2.}$
+  </li><li><b>Đúng.</b> Ta có $\log_3(x^2 - 2x) = 1 \Leftrightarrow x^2 - 2x = 3 \Leftrightarrow x^2 - 2x - 3 = 0 \Leftrightarrow \hoac{&amp;x = -1\\&amp;x = 3.}$ Cả hai đều thỏa mãn điều kiện xác định.
+  </li><li><b>Sai.</b> Tích các nghiệm là $(-1)\cdot 3 = -3$.
+  </li><li><b>Đúng.</b> Trong hai nghiệm $-1$ và $3$, chỉ có duy nhất $x = 3 &gt; 1$.
+</li></ol></div></section>
+<section class="cau" id="c44" data-n="44" data-loai="tf" data-muc="H" data-da="DSDD"><header><span class="so">Câu 4</span><span class="muc mH" title="Mã ID: 1D6H4-5">Thông hiểu</span></header><div class="de"><div class="kem"><div>
+Cho đồ thị hai hàm số $y = 3^x$ và $y = \left(\dfrac{1}{3}\right)^x$ cắt đường thẳng $y = 9$ lần lượt tại các điểm $A$, $B$ như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+</div><div>
+<span class="hinh"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hình vẽ" style="width:13.28em" viewBox="0 0 145.47 117.45" version="1.2">
+<defs>
+<g>
+<symbol overflow="visible" id="hf1af7787e5-glyph0-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph0-1">
+<path style="stroke:none;" d="M 3.3125 -3 C 3.375 -3.25 3.609375 -4.171875 4.296875 -4.171875 C 4.34375 -4.171875 4.578125 -4.171875 4.796875 -4.03125 C 4.515625 -3.984375 4.3125 -3.734375 4.3125 -3.5 C 4.3125 -3.34375 4.421875 -3.15625 4.6875 -3.15625 C 4.90625 -3.15625 5.234375 -3.328125 5.234375 -3.734375 C 5.234375 -4.25 4.640625 -4.390625 4.3125 -4.390625 C 3.734375 -4.390625 3.390625 -3.859375 3.265625 -3.625 C 3.015625 -4.28125 2.484375 -4.390625 2.1875 -4.390625 C 1.15625 -4.390625 0.59375 -3.109375 0.59375 -2.859375 C 0.59375 -2.765625 0.6875 -2.765625 0.71875 -2.765625 C 0.796875 -2.765625 0.828125 -2.78125 0.84375 -2.875 C 1.1875 -3.921875 1.828125 -4.171875 2.171875 -4.171875 C 2.359375 -4.171875 2.703125 -4.078125 2.703125 -3.5 C 2.703125 -3.1875 2.546875 -2.53125 2.171875 -1.140625 C 2.015625 -0.53125 1.671875 -0.109375 1.234375 -0.109375 C 1.171875 -0.109375 0.9375 -0.109375 0.734375 -0.234375 C 0.984375 -0.28125 1.203125 -0.5 1.203125 -0.78125 C 1.203125 -1.046875 0.984375 -1.125 0.828125 -1.125 C 0.53125 -1.125 0.28125 -0.859375 0.28125 -0.546875 C 0.28125 -0.09375 0.78125 0.109375 1.21875 0.109375 C 1.875 0.109375 2.234375 -0.578125 2.265625 -0.640625 C 2.375 -0.28125 2.734375 0.109375 3.328125 0.109375 C 4.359375 0.109375 4.921875 -1.171875 4.921875 -1.421875 C 4.921875 -1.515625 4.828125 -1.515625 4.796875 -1.515625 C 4.71875 -1.515625 4.6875 -1.484375 4.671875 -1.40625 C 4.34375 -0.34375 3.671875 -0.109375 3.359375 -0.109375 C 2.96875 -0.109375 2.8125 -0.421875 2.8125 -0.765625 C 2.8125 -0.984375 2.875 -1.203125 2.96875 -1.640625 Z M 3.3125 -3 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph0-2">
+<path style="stroke:none;" d="M 4.828125 -3.78125 C 4.859375 -3.921875 4.859375 -3.9375 4.859375 -4.015625 C 4.859375 -4.1875 4.71875 -4.28125 4.578125 -4.28125 C 4.46875 -4.28125 4.3125 -4.21875 4.234375 -4.0625 C 4.203125 -4.015625 4.125 -3.703125 4.09375 -3.53125 C 4.015625 -3.28125 3.953125 -3 3.890625 -2.734375 L 3.4375 -0.953125 C 3.40625 -0.796875 2.96875 -0.109375 2.328125 -0.109375 C 1.8125 -0.109375 1.703125 -0.546875 1.703125 -0.90625 C 1.703125 -1.375 1.875 -1.984375 2.21875 -2.859375 C 2.375 -3.265625 2.40625 -3.375 2.40625 -3.578125 C 2.40625 -4.015625 2.09375 -4.390625 1.59375 -4.390625 C 0.65625 -4.390625 0.28125 -2.953125 0.28125 -2.859375 C 0.28125 -2.765625 0.390625 -2.765625 0.40625 -2.765625 C 0.5 -2.765625 0.515625 -2.78125 0.5625 -2.9375 C 0.828125 -3.875 1.234375 -4.171875 1.5625 -4.171875 C 1.640625 -4.171875 1.8125 -4.171875 1.8125 -3.84375 C 1.8125 -3.609375 1.71875 -3.34375 1.640625 -3.15625 C 1.25 -2.109375 1.078125 -1.53125 1.078125 -1.078125 C 1.078125 -0.1875 1.703125 0.109375 2.28125 0.109375 C 2.671875 0.109375 3 -0.0625 3.28125 -0.34375 C 3.15625 0.171875 3.03125 0.671875 2.640625 1.1875 C 2.375 1.53125 2 1.8125 1.546875 1.8125 C 1.40625 1.8125 0.96875 1.78125 0.796875 1.40625 C 0.953125 1.40625 1.078125 1.40625 1.21875 1.28125 C 1.3125 1.1875 1.421875 1.0625 1.421875 0.875 C 1.421875 0.5625 1.15625 0.53125 1.046875 0.53125 C 0.828125 0.53125 0.5 0.6875 0.5 1.171875 C 0.5 1.671875 0.9375 2.03125 1.546875 2.03125 C 2.5625 2.03125 3.59375 1.125 3.875 0.015625 Z M 4.828125 -3.78125 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph0-3">
+<path style="stroke:none;" d="M 7.34375 -4.328125 C 7.34375 -5.921875 6.296875 -7 4.8125 -7 C 2.671875 -7 0.484375 -4.75 0.484375 -2.4375 C 0.484375 -0.78125 1.59375 0.21875 3.03125 0.21875 C 5.125 0.21875 7.34375 -1.953125 7.34375 -4.328125 Z M 3.078125 -0.046875 C 2.109375 -0.046875 1.40625 -0.84375 1.40625 -2.15625 C 1.40625 -2.59375 1.546875 -4.03125 2.3125 -5.203125 C 3 -6.234375 3.96875 -6.75 4.75 -6.75 C 5.5625 -6.75 6.453125 -6.1875 6.453125 -4.71875 C 6.453125 -4 6.1875 -2.453125 5.203125 -1.234375 C 4.734375 -0.625 3.921875 -0.046875 3.078125 -0.046875 Z M 3.078125 -0.046875 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph0-4">
+<path style="stroke:none;" d="M 1.78125 -1.140625 C 1.375 -0.46875 0.984375 -0.34375 0.5625 -0.3125 C 0.4375 -0.296875 0.34375 -0.296875 0.34375 -0.109375 C 0.34375 -0.046875 0.390625 0 0.46875 0 C 0.75 0 1.046875 -0.03125 1.328125 -0.03125 C 1.65625 -0.03125 2 0 2.328125 0 C 2.375 0 2.515625 0 2.515625 -0.1875 C 2.515625 -0.296875 2.421875 -0.3125 2.34375 -0.3125 C 2.125 -0.328125 1.890625 -0.40625 1.890625 -0.65625 C 1.890625 -0.78125 1.9375 -0.890625 2.03125 -1.015625 L 2.78125 -2.296875 L 5.265625 -2.296875 C 5.28125 -2.078125 5.421875 -0.734375 5.421875 -0.640625 C 5.421875 -0.34375 4.90625 -0.3125 4.71875 -0.3125 C 4.578125 -0.3125 4.46875 -0.3125 4.46875 -0.109375 C 4.46875 0 4.59375 0 4.609375 0 C 5.015625 0 5.453125 -0.03125 5.859375 -0.03125 C 6.109375 -0.03125 6.734375 0 6.96875 0 C 7.03125 0 7.15625 0 7.15625 -0.203125 C 7.15625 -0.3125 7.046875 -0.3125 6.921875 -0.3125 C 6.3125 -0.3125 6.3125 -0.375 6.28125 -0.671875 L 5.671875 -6.859375 C 5.65625 -7.0625 5.65625 -7.109375 5.484375 -7.109375 C 5.328125 -7.109375 5.28125 -7.03125 5.234375 -6.9375 Z M 2.96875 -2.59375 L 4.921875 -5.875 L 5.234375 -2.59375 Z M 2.96875 -2.59375 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph0-5">
+<path style="stroke:none;" d="M 1.59375 -0.78125 C 1.484375 -0.390625 1.46875 -0.3125 0.6875 -0.3125 C 0.515625 -0.3125 0.421875 -0.3125 0.421875 -0.109375 C 0.421875 0 0.5 0 0.6875 0 L 4.234375 0 C 5.796875 0 6.96875 -1.171875 6.96875 -2.140625 C 6.96875 -2.859375 6.390625 -3.4375 5.421875 -3.546875 C 6.453125 -3.734375 7.5 -4.46875 7.5 -5.40625 C 7.5 -6.140625 6.84375 -6.78125 5.65625 -6.78125 L 2.328125 -6.78125 C 2.140625 -6.78125 2.03125 -6.78125 2.03125 -6.578125 C 2.03125 -6.46875 2.125 -6.46875 2.3125 -6.46875 C 2.328125 -6.46875 2.515625 -6.46875 2.6875 -6.453125 C 2.875 -6.421875 2.953125 -6.421875 2.953125 -6.296875 C 2.953125 -6.25 2.953125 -6.21875 2.921875 -6.109375 Z M 3.078125 -3.625 L 3.703125 -6.09375 C 3.796875 -6.4375 3.8125 -6.46875 4.234375 -6.46875 L 5.515625 -6.46875 C 6.390625 -6.46875 6.59375 -5.890625 6.59375 -5.453125 C 6.59375 -4.578125 5.75 -3.625 4.53125 -3.625 Z M 2.640625 -0.3125 C 2.5 -0.3125 2.484375 -0.3125 2.421875 -0.3125 C 2.328125 -0.328125 2.296875 -0.34375 2.296875 -0.421875 C 2.296875 -0.453125 2.296875 -0.46875 2.34375 -0.640625 L 3.03125 -3.40625 L 4.90625 -3.40625 C 5.859375 -3.40625 6.046875 -2.671875 6.046875 -2.25 C 6.046875 -1.265625 5.15625 -0.3125 3.984375 -0.3125 Z M 2.640625 -0.3125 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph1-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph1-1">
+<path style="stroke:none;" d="M 6.8125 -3.25 C 6.96875 -3.25 7.15625 -3.25 7.15625 -3.4375 C 7.15625 -3.640625 6.96875 -3.640625 6.828125 -3.640625 L 0.890625 -3.640625 C 0.75 -3.640625 0.5625 -3.640625 0.5625 -3.4375 C 0.5625 -3.25 0.75 -3.25 0.890625 -3.25 Z M 6.828125 -1.3125 C 6.96875 -1.3125 7.15625 -1.3125 7.15625 -1.515625 C 7.15625 -1.71875 6.96875 -1.71875 6.8125 -1.71875 L 0.890625 -1.71875 C 0.75 -1.71875 0.5625 -1.71875 0.5625 -1.515625 C 0.5625 -1.3125 0.75 -1.3125 0.890625 -1.3125 Z M 6.828125 -1.3125 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph1-2">
+<path style="stroke:none;" d="M 3.640625 -3.15625 L 3.640625 -2.84375 C 3.640625 -0.515625 2.609375 -0.0625 2.03125 -0.0625 C 1.859375 -0.0625 1.328125 -0.078125 1.0625 -0.421875 C 1.5 -0.421875 1.578125 -0.703125 1.578125 -0.875 C 1.578125 -1.1875 1.34375 -1.328125 1.125 -1.328125 C 0.96875 -1.328125 0.671875 -1.234375 0.671875 -0.859375 C 0.671875 -0.1875 1.203125 0.21875 2.046875 0.21875 C 3.328125 0.21875 4.53125 -1.125 4.53125 -3.265625 C 4.53125 -5.9375 3.390625 -6.609375 2.515625 -6.609375 C 1.96875 -6.609375 1.484375 -6.421875 1.046875 -5.984375 C 0.640625 -5.53125 0.421875 -5.125 0.421875 -4.375 C 0.421875 -3.140625 1.296875 -2.15625 2.40625 -2.15625 C 3 -2.15625 3.40625 -2.578125 3.640625 -3.15625 Z M 2.40625 -2.390625 C 2.25 -2.390625 1.796875 -2.390625 1.484375 -3.015625 C 1.3125 -3.390625 1.3125 -3.875 1.3125 -4.359375 C 1.3125 -4.90625 1.3125 -5.375 1.515625 -5.734375 C 1.78125 -6.234375 2.15625 -6.359375 2.515625 -6.359375 C 2.96875 -6.359375 3.296875 -6.015625 3.46875 -5.578125 C 3.578125 -5.265625 3.625 -4.640625 3.625 -4.171875 C 3.625 -3.359375 3.28125 -2.390625 2.40625 -2.390625 Z M 2.40625 -2.390625 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph1-3">
+<path style="stroke:none;" d="M 2.921875 -6.34375 C 2.921875 -6.59375 2.921875 -6.609375 2.6875 -6.609375 C 2.078125 -5.96875 1.203125 -5.96875 0.890625 -5.96875 L 0.890625 -5.671875 C 1.078125 -5.671875 1.671875 -5.671875 2.1875 -5.921875 L 2.1875 -0.78125 C 2.1875 -0.421875 2.15625 -0.3125 1.265625 -0.3125 L 0.9375 -0.3125 L 0.9375 0 C 1.296875 -0.03125 2.15625 -0.03125 2.546875 -0.03125 C 2.953125 -0.03125 3.8125 -0.03125 4.15625 0 L 4.15625 -0.3125 L 3.84375 -0.3125 C 2.953125 -0.3125 2.921875 -0.421875 2.921875 -0.78125 Z M 2.921875 -6.34375 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph1-4">
+<path style="stroke:none;" d="M 2.875 -3.5 C 3.6875 -3.765625 4.265625 -4.453125 4.265625 -5.234375 C 4.265625 -6.046875 3.390625 -6.609375 2.4375 -6.609375 C 1.4375 -6.609375 0.6875 -6.015625 0.6875 -5.265625 C 0.6875 -4.9375 0.90625 -4.75 1.1875 -4.75 C 1.5 -4.75 1.703125 -4.953125 1.703125 -5.25 C 1.703125 -5.75 1.234375 -5.75 1.078125 -5.75 C 1.390625 -6.234375 2.046875 -6.359375 2.40625 -6.359375 C 2.8125 -6.359375 3.359375 -6.140625 3.359375 -5.25 C 3.359375 -5.125 3.328125 -4.546875 3.078125 -4.125 C 2.78125 -3.640625 2.4375 -3.609375 2.1875 -3.609375 C 2.109375 -3.59375 1.875 -3.578125 1.8125 -3.578125 C 1.71875 -3.5625 1.65625 -3.546875 1.65625 -3.453125 C 1.65625 -3.34375 1.71875 -3.34375 1.890625 -3.34375 L 2.328125 -3.34375 C 3.140625 -3.34375 3.515625 -2.671875 3.515625 -1.703125 C 3.515625 -0.34375 2.828125 -0.0625 2.390625 -0.0625 C 1.96875 -0.0625 1.21875 -0.234375 0.875 -0.8125 C 1.21875 -0.765625 1.53125 -0.984375 1.53125 -1.359375 C 1.53125 -1.71875 1.265625 -1.921875 0.96875 -1.921875 C 0.734375 -1.921875 0.421875 -1.78125 0.421875 -1.34375 C 0.421875 -0.4375 1.34375 0.21875 2.421875 0.21875 C 3.625 0.21875 4.53125 -0.6875 4.53125 -1.703125 C 4.53125 -2.515625 3.90625 -3.28125 2.875 -3.5 Z M 2.875 -3.5 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph2-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph2-1">
+<path style="stroke:none;" d="M 1.421875 -0.828125 C 1.1875 -0.453125 0.96875 -0.28125 0.5625 -0.25 C 0.484375 -0.25 0.390625 -0.25 0.390625 -0.109375 C 0.390625 -0.03125 0.453125 0 0.5 0 C 0.671875 0 0.90625 -0.03125 1.09375 -0.03125 C 1.3125 -0.03125 1.59375 0 1.796875 0 C 1.84375 0 1.9375 0 1.9375 -0.15625 C 1.9375 -0.25 1.859375 -0.25 1.828125 -0.25 C 1.765625 -0.25 1.515625 -0.265625 1.515625 -0.453125 C 1.515625 -0.546875 1.59375 -0.65625 1.625 -0.71875 L 2.171875 -1.578125 L 4.15625 -1.578125 L 4.328125 -0.4375 C 4.296875 -0.359375 4.265625 -0.25 3.84375 -0.25 C 3.765625 -0.25 3.671875 -0.25 3.671875 -0.09375 C 3.671875 -0.0625 3.6875 0 3.78125 0 C 3.984375 0 4.46875 -0.03125 4.671875 -0.03125 C 4.796875 -0.03125 4.953125 -0.015625 5.078125 -0.015625 C 5.203125 -0.015625 5.359375 0 5.484375 0 C 5.578125 0 5.625 -0.0625 5.625 -0.140625 C 5.625 -0.25 5.53125 -0.25 5.421875 -0.25 C 5.015625 -0.25 5.015625 -0.3125 4.984375 -0.46875 L 4.375 -4.75 C 4.359375 -4.890625 4.34375 -4.953125 4.21875 -4.953125 C 4.078125 -4.953125 4.03125 -4.890625 3.96875 -4.78125 Z M 2.34375 -1.828125 L 3.796875 -4.09375 L 4.125 -1.828125 Z M 2.34375 -1.828125 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph2-2">
+<path style="stroke:none;" d="M 1.3125 -0.546875 C 1.25 -0.3125 1.234375 -0.25 0.703125 -0.25 C 0.59375 -0.25 0.5 -0.25 0.5 -0.109375 C 0.5 0 0.578125 0 0.703125 0 L 3.390625 0 C 4.5625 0 5.453125 -0.796875 5.453125 -1.484375 C 5.453125 -1.984375 5 -2.40625 4.265625 -2.484375 C 5.109375 -2.625 5.8125 -3.15625 5.8125 -3.75 C 5.8125 -4.28125 5.265625 -4.734375 4.375 -4.734375 L 1.84375 -4.734375 C 1.71875 -4.734375 1.625 -4.734375 1.625 -4.578125 C 1.625 -4.484375 1.703125 -4.484375 1.84375 -4.484375 C 1.859375 -4.484375 1.984375 -4.484375 2.109375 -4.46875 C 2.25 -4.453125 2.265625 -4.453125 2.265625 -4.375 C 2.265625 -4.359375 2.265625 -4.328125 2.234375 -4.21875 Z M 2.421875 -2.5625 L 2.84375 -4.25 C 2.90625 -4.46875 2.90625 -4.484375 3.203125 -4.484375 L 4.265625 -4.484375 C 4.96875 -4.484375 5.125 -4.03125 5.125 -3.765625 C 5.125 -3.203125 4.5 -2.5625 3.5625 -2.5625 Z M 2.09375 -0.25 C 1.875 -0.25 1.875 -0.25 1.875 -0.3125 C 1.875 -0.328125 1.875 -0.359375 1.90625 -0.46875 L 2.375 -2.359375 L 3.84375 -2.359375 C 4.5 -2.359375 4.75 -1.9375 4.75 -1.53125 C 4.75 -0.84375 4.046875 -0.25 3.21875 -0.25 Z M 2.09375 -0.25 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph2-3">
+<path style="stroke:none;" d="M 1.734375 -0.734375 C 1.65625 -0.5 1.421875 -0.125 1.078125 -0.125 C 1.046875 -0.125 0.84375 -0.125 0.703125 -0.21875 C 0.984375 -0.3125 1 -0.5625 1 -0.609375 C 1 -0.75 0.890625 -0.859375 0.734375 -0.859375 C 0.53125 -0.859375 0.328125 -0.6875 0.328125 -0.4375 C 0.328125 -0.09375 0.71875 0.0625 1.0625 0.0625 C 1.375 0.0625 1.671875 -0.125 1.84375 -0.421875 C 2 -0.0625 2.390625 0.0625 2.65625 0.0625 C 3.46875 0.0625 3.890625 -0.796875 3.890625 -0.984375 C 3.890625 -1.078125 3.796875 -1.078125 3.78125 -1.078125 C 3.671875 -1.078125 3.671875 -1.046875 3.640625 -0.96875 C 3.5 -0.484375 3.078125 -0.125 2.6875 -0.125 C 2.421875 -0.125 2.265625 -0.3125 2.265625 -0.578125 C 2.265625 -0.75 2.4375 -1.390625 2.625 -2.15625 C 2.765625 -2.6875 3.078125 -2.859375 3.3125 -2.859375 C 3.328125 -2.859375 3.53125 -2.859375 3.6875 -2.765625 C 3.46875 -2.703125 3.375 -2.515625 3.375 -2.390625 C 3.375 -2.234375 3.5 -2.125 3.65625 -2.125 C 3.8125 -2.125 4.046875 -2.265625 4.046875 -2.546875 C 4.046875 -2.9375 3.59375 -3.0625 3.328125 -3.0625 C 2.96875 -3.0625 2.703125 -2.828125 2.546875 -2.5625 C 2.421875 -2.84375 2.109375 -3.0625 1.71875 -3.0625 C 0.9375 -3.0625 0.5 -2.203125 0.5 -2 C 0.5 -1.90625 0.59375 -1.90625 0.609375 -1.90625 C 0.703125 -1.90625 0.703125 -1.9375 0.75 -2.03125 C 0.921875 -2.5625 1.359375 -2.859375 1.6875 -2.859375 C 1.921875 -2.859375 2.109375 -2.734375 2.109375 -2.40625 C 2.109375 -2.265625 2.03125 -1.921875 1.96875 -1.6875 Z M 1.734375 -0.734375 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph3-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph3-1">
+<path style="stroke:none;" d="M 4.09375 11.40625 C 4.09375 11.359375 4.078125 11.34375 4.0625 11.3125 C 3.609375 10.828125 2.921875 10.015625 2.515625 8.40625 C 2.28125 7.5 2.1875 6.484375 2.1875 5.5625 C 2.1875 2.953125 2.8125 1.125 4.015625 -0.171875 C 4.09375 -0.265625 4.09375 -0.28125 4.09375 -0.296875 C 4.09375 -0.390625 4.015625 -0.390625 3.984375 -0.390625 C 3.828125 -0.390625 3.296875 0.203125 3.171875 0.34375 C 2.15625 1.546875 1.515625 3.328125 1.515625 5.546875 C 1.515625 6.953125 1.75 8.953125 3.0625 10.625 C 3.15625 10.75 3.796875 11.5 3.984375 11.5 C 4.015625 11.5 4.09375 11.5 4.09375 11.40625 Z M 4.09375 11.40625 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph3-2">
+<path style="stroke:none;" d="M 3.03125 5.5625 C 3.03125 4.140625 2.78125 2.15625 1.484375 0.46875 C 1.375 0.359375 0.734375 -0.390625 0.5625 -0.390625 C 0.5 -0.390625 0.4375 -0.375 0.4375 -0.296875 C 0.4375 -0.265625 0.453125 -0.234375 0.5 -0.203125 C 0.96875 0.3125 1.625 1.125 2.03125 2.703125 C 2.25 3.609375 2.34375 4.625 2.34375 5.546875 C 2.34375 6.546875 2.25 7.5625 2 8.53125 C 1.625 9.921875 1.03125 10.71875 0.53125 11.265625 C 0.4375 11.359375 0.4375 11.375 0.4375 11.40625 C 0.4375 11.484375 0.5 11.5 0.5625 11.5 C 0.703125 11.5 1.25 10.890625 1.375 10.75 C 2.375 9.546875 3.03125 7.765625 3.03125 5.5625 Z M 3.03125 5.5625 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph4-0">
+<path style="stroke:none;" d=""/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph4-1">
+<path style="stroke:none;" d="M 2.328125 -4.40625 C 2.328125 -4.59375 2.3125 -4.609375 2.109375 -4.609375 C 1.671875 -4.171875 1.046875 -4.15625 0.75 -4.15625 L 0.75 -3.90625 C 0.921875 -3.90625 1.375 -3.90625 1.765625 -4.109375 L 1.765625 -0.5625 C 1.765625 -0.34375 1.765625 -0.25 1.0625 -0.25 L 0.8125 -0.25 L 0.8125 0 C 0.921875 0 1.78125 -0.03125 2.046875 -0.03125 C 2.25 -0.03125 3.125 0 3.28125 0 L 3.28125 -0.25 L 3.015625 -0.25 C 2.328125 -0.25 2.328125 -0.34375 2.328125 -0.5625 Z M 2.328125 -4.40625 "/>
+</symbol>
+<symbol overflow="visible" id="hf1af7787e5-glyph4-2">
+<path style="stroke:none;" d="M 1.890625 -2.3125 C 2.4375 -2.3125 2.828125 -1.9375 2.828125 -1.203125 C 2.828125 -0.34375 2.328125 -0.078125 1.921875 -0.078125 C 1.640625 -0.078125 1.03125 -0.15625 0.75 -0.5625 C 1.0625 -0.578125 1.140625 -0.8125 1.140625 -0.953125 C 1.140625 -1.171875 0.984375 -1.34375 0.765625 -1.34375 C 0.5625 -1.34375 0.375 -1.21875 0.375 -0.9375 C 0.375 -0.28125 1.09375 0.140625 1.9375 0.140625 C 2.90625 0.140625 3.5625 -0.5 3.5625 -1.203125 C 3.5625 -1.734375 3.125 -2.28125 2.359375 -2.4375 C 3.09375 -2.703125 3.34375 -3.21875 3.34375 -3.65625 C 3.34375 -4.203125 2.71875 -4.609375 1.953125 -4.609375 C 1.171875 -4.609375 0.59375 -4.234375 0.59375 -3.671875 C 0.59375 -3.4375 0.75 -3.3125 0.953125 -3.3125 C 1.171875 -3.3125 1.296875 -3.46875 1.296875 -3.65625 C 1.296875 -3.859375 1.171875 -4.015625 0.953125 -4.03125 C 1.1875 -4.328125 1.671875 -4.40625 1.921875 -4.40625 C 2.234375 -4.40625 2.671875 -4.25 2.671875 -3.65625 C 2.671875 -3.359375 2.578125 -3.03125 2.40625 -2.828125 C 2.171875 -2.5625 1.984375 -2.546875 1.625 -2.53125 C 1.453125 -2.515625 1.4375 -2.515625 1.40625 -2.5 C 1.390625 -2.5 1.34375 -2.484375 1.34375 -2.421875 C 1.34375 -2.3125 1.40625 -2.3125 1.515625 -2.3125 Z M 1.890625 -2.3125 "/>
+</symbol>
+</g>
+<clipPath id="hf1af7787e5-clip1">
+  <path d="M 14 0 L 129 0 L 129 116.902344 L 14 116.902344 Z M 14 0 "/>
+</clipPath>
+<clipPath id="hf1af7787e5-clip2">
+  <path d="M 21 0 L 136 0 L 136 116.902344 L 21 116.902344 Z M 21 0 "/>
+</clipPath>
+</defs>
+<g id="hf1af7787e5-surface1">
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -52.724714 -0.000644104 L 48.614818 -0.000644104 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+<path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.440421 -0.000644104 L 1.288256 1.569173 L 2.66577 -0.000644104 L 1.288256 -1.570461 Z M 5.440421 -0.000644104 " transform="matrix(0.995339,0,0,-0.995339,120.885718,100.343109)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-1" x="124.597138" y="108.314779"/>
+</g>
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0.00151213 -8.787694 L 0.00151213 87.277253 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+<path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 5.442081 -0.00151213 L 1.285991 1.572229 L 2.663505 -0.00151213 L 1.285991 -1.571329 Z M 5.442081 -0.00151213 " transform="matrix(0,-0.995339,-0.995339,0,74.95162,15.924528)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-2" x="66.032387" y="10.550593"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-3" x="63.608737" y="110.62297"/>
+</g>
+<g clip-path="url(#hf1af7787e5-clip1)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:1.19553;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,75%);stroke-opacity:1;stroke-miterlimit:10;" d="M -43.937664 0.56449 C -43.937664 0.56449 -41.492674 0.654754 -40.554709 0.694 C -39.616743 0.73717 -38.109719 0.807812 -37.171753 0.858831 C -36.233787 0.90985 -34.726763 1.000114 -33.788798 1.062907 C -32.850832 1.1257 -31.343808 1.235587 -30.405842 1.314078 C -29.467876 1.388644 -27.960852 1.526003 -27.022887 1.620192 C -26.084921 1.718305 -24.577897 1.887061 -23.639931 2.004797 C -22.701965 2.122533 -21.194941 2.330534 -20.256976 2.475742 C -19.31901 2.624875 -17.811986 2.87997 -16.87402 3.060499 C -15.936054 3.241028 -14.42903 3.558916 -13.491064 3.782615 C -12.553099 4.006314 -11.046075 4.394843 -10.108109 4.669561 C -9.170143 4.948204 -7.663119 5.430923 -6.725153 5.772358 C -5.787188 6.113793 -4.280164 6.710323 -3.342198 7.130249 C -2.404232 7.5541 -0.897208 8.287989 0.0407576 8.809953 C 0.978723 9.331918 2.485747 10.242411 3.423713 10.886036 C 4.361679 11.529661 5.868703 12.65208 6.806669 13.448763 C 7.744634 14.24152 9.251658 15.630808 10.189624 16.615868 C 11.12759 17.597004 12.634614 19.312029 13.57258 20.524712 C 14.510545 21.741321 16.017569 23.860573 16.955535 25.359749 C 17.893501 26.858924 19.400525 29.480518 20.338491 31.332902 C 21.276456 33.185286 22.783481 36.423034 23.721446 38.711042 C 24.659412 40.99905 26.166436 45.002083 27.104402 47.827754 C 28.042367 50.657349 29.549392 55.598347 30.487357 59.09119 C 31.425323 62.584033 32.932347 68.690621 33.870313 73.007617 C 34.808278 77.320689 37.253268 90.197113 37.253268 90.197113 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+</g>
+<g clip-path="url(#hf1af7787e5-clip2)" clip-rule="nonzero">
+<path style="fill:none;stroke-width:1.19553;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,34.999084%,34.999084%);stroke-opacity:1;stroke-miterlimit:10;" d="M -37.258093 90.232434 C -37.258093 90.232434 -34.813103 77.348161 -33.875138 73.031165 C -32.937172 68.714168 -31.430148 62.60758 -30.492182 59.110813 C -29.554216 55.61797 -28.047192 50.673047 -27.109226 47.843452 C -26.171261 45.013857 -24.664237 41.014748 -23.726271 38.722815 C -22.788305 36.434807 -21.281281 33.19706 -20.343315 31.344676 C -19.40535 29.488367 -17.898326 26.870697 -16.96036 25.367598 C -16.022394 23.868423 -14.51537 21.745245 -13.577404 20.532562 C -12.639439 19.319878 -11.132415 17.600928 -10.194449 16.619793 C -9.256483 15.634733 -7.749459 14.245445 -6.811493 13.452687 C -5.873528 12.656005 -4.366504 11.529661 -3.428538 10.886036 C -2.490572 10.242411 -0.983548 9.331918 -0.0455824 8.813878 C 0.892383 8.291914 2.399408 7.5541 3.337373 7.134174 C 4.275339 6.710323 5.782363 6.113793 6.720329 5.772358 C 7.658294 5.430923 9.165319 4.948204 10.103284 4.673486 C 11.04125 4.394843 12.548274 4.006314 13.48624 3.782615 C 14.424205 3.558916 15.93123 3.241028 16.869195 3.060499 C 17.807161 2.87997 19.314185 2.624875 20.252151 2.475742 C 21.190116 2.330534 22.697141 2.122533 23.635106 2.004797 C 24.573072 1.887061 26.080096 1.718305 27.018062 1.624116 C 27.956027 1.526003 29.463052 1.392568 30.401017 1.314078 C 31.338983 1.235587 32.846007 1.1257 33.783973 1.062907 C 34.721938 1.000114 36.228963 0.90985 37.166928 0.858831 C 38.104894 0.807812 39.611918 0.73717 40.549884 0.694 C 41.487849 0.654754 43.932839 0.56449 43.932839 0.56449 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+</g>
+<path style="fill:none;stroke-width:0.79701;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(75%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -49.208324 79.086734 L 49.211349 79.086734 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-2" x="115.190189" y="16.19317"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph1-1" x="123.161859" y="16.19317"/>
+</g>
+<g style="fill:rgb(75%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph1-2" x="133.613496" y="16.19317"/>
+</g>
+<path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(39.99939%,39.99939%,39.99939%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M 35.149713 79.086734 L 35.149713 -0.000644104 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-1" x="103.87418" y="108.115711"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph2-1" x="109.54164" y="109.602747"/>
+</g>
+<path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(39.99939%,39.99939%,39.99939%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M -35.150614 79.086734 L -35.150614 -0.000644104 " transform="matrix(0.995339,0,0,-0.995339,74.95162,100.343109)"/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-1" x="33.719703" y="108.115711"/>
+</g>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph2-2" x="39.387163" y="109.602747"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(75%,0%,0%);fill-opacity:1;" d="M 111.289062 21.625 C 111.289062 20.878906 110.683594 20.273438 109.9375 20.273438 C 109.191406 20.273438 108.585938 20.878906 108.585938 21.625 C 108.585938 22.371094 109.191406 22.976562 109.9375 22.976562 C 110.683594 22.976562 111.289062 22.371094 111.289062 21.625 Z M 111.289062 21.625 "/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-4" x="113.441378" y="31.904596"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(75%,0%,0%);fill-opacity:1;" d="M 41.316406 21.625 C 41.316406 20.878906 40.710938 20.273438 39.964844 20.273438 C 39.21875 20.273438 38.613281 20.878906 38.613281 21.625 C 38.613281 22.371094 39.21875 22.976562 39.964844 22.976562 C 40.710938 22.976562 41.316406 22.371094 41.316406 21.625 Z M 41.316406 21.625 "/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-5" x="28.443411" y="31.904596"/>
+</g>
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 75.933594 91.597656 C 75.933594 91.054688 75.496094 90.613281 74.953125 90.613281 C 74.410156 90.613281 73.96875 91.054688 73.96875 91.597656 C 73.96875 92.140625 74.410156 92.582031 74.953125 92.582031 C 75.496094 92.582031 75.933594 92.140625 75.933594 91.597656 Z M 75.933594 91.597656 "/>
+<g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph1-3" x="66.490243" y="101.490735"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-2" x="104.694339" y="55.441377"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph1-1" x="112.666009" y="55.441377"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph1-4" x="123.117646" y="55.441377"/>
+</g>
+<g style="fill:rgb(0%,0%,75%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph2-3" x="128.091773" y="51.842231"/>
+</g>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph0-2" x="6.353853" y="55.859419"/>
+</g>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph1-1" x="14.325522" y="55.859419"/>
+</g>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph3-1" x="24.792507" y="47.827033"/>
+</g>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph4-1" x="30.52765" y="51.954704"/>
+</g>
+<path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,34.999084%,34.999084%);stroke-opacity:1;stroke-miterlimit:10;" d="M 27.513692 -26.318871 L 31.485329 -26.318871 " transform="matrix(0.995339,0,0,-0.995339,3.141894,27.182708)"/>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph4-2" x="30.52765" y="59.278408"/>
+</g>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph3-2" x="35.670567" y="47.827033"/>
+</g>
+<g style="fill:rgb(0%,34.999084%,34.999084%);fill-opacity:1;">
+  <use xlink:href="#hf1af7787e5-glyph2-3" x="40.215285" y="49.881413"/>
+</g>
+</g>
+</svg>
+</span>
+</div></div></div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Hoành độ điểm $A$ là $x_A = 2$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Hoành độ điểm $B$ là $x_B = 2$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Tập nghiệm của bất phương trình $\left(\dfrac{1}{3}\right)^x &gt; 9$ là $(-\infty; -2)$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Độ dài đoạn thẳng $AB$ bằng $4$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Điểm $A$ là giao điểm của $y = 3^x$ và $y = 9$ nên $3^{x_A} = 9 \Leftrightarrow x_A = 2$.
+  </li><li><b>Sai.</b> Điểm $B$ là giao điểm của $y = \left(\dfrac{1}{3}\right)^x$ và $y = 9$ nên $\left(\dfrac{1}{3}\right)^{x_B} = 9 \Leftrightarrow x_B = -2$.
+  </li><li><b>Đúng.</b> Dựa vào đồ thị (hoặc giải trực tiếp), phần đồ thị $y = \left(\dfrac{1}{3}\right)^x$ nằm phía trên đường thẳng $y = 9$ ứng với $x &lt; -2$.
+  </li><li><b>Đúng.</b> Ta có $A(2; 9)$ và $B(-2; 9)$ nên $AB = |2 - (-2)| = 4$.
+</li></ol></div></section>
+<section class="cau" id="c45" data-n="45" data-loai="tf" data-muc="V" data-da="DSDD"><header><span class="so">Câu 5</span><span class="muc mV" title="Mã ID: 1D6V4-1">Vận dụng</span></header><div class="de">Cho phương trình $4^x - 5\cdot 2^{x+1} + 16 = 0$. Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Đặt $t = 2^x$ ($t &gt; 0$), phương trình trở thành $t^2 - 10t + 16 = 0$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Phương trình đã cho có đúng một nghiệm thực</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Tổng các nghiệm của phương trình bằng $4$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Bất phương trình $4^x - 5\cdot 2^{x+1} + 16 &lt; 0$ có đúng $1$ nghiệm nguyên</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Vì $4^x = (2^x)^2$ và $5\cdot 2^{x+1} = 10\cdot 2^x$, nên đặt $t = 2^x$ ($t &gt; 0$) ta được $t^2 - 10t + 16 = 0$.
+  </li><li><b>Sai.</b> Giải $t^2 - 10t + 16 = 0 \Leftrightarrow \hoac{&amp;t = 2\\&amp;t = 8}$ (cả hai đều dương) $\Leftrightarrow \hoac{&amp;x = 1\\&amp;x = 3.}$ Phương trình có $2$ nghiệm phân biệt.
+  </li><li><b>Đúng.</b> Tổng các nghiệm là $1 + 3 = 4$.
+  </li><li><b>Đúng.</b> Ta có $t^2 - 10t + 16 &lt; 0 \Leftrightarrow 2 &lt; 2^x &lt; 8 \Leftrightarrow 1 &lt; x &lt; 3$. Nghiệm nguyên duy nhất là $x = 2$.
+</li></ol></div></section>
+<section class="cau" id="c46" data-n="46" data-loai="tf" data-muc="V" data-da="DSDD"><header><span class="so">Câu 6</span><span class="muc mV" title="Mã ID: 1D6V4-6">Vận dụng</span></header><div class="de">Áp suất khí quyển $p$ (tính bằng kPa) ở độ cao $h$ (tính bằng km so với mực nước biển) được mô hình hóa bởi công thức $\ln\left(\dfrac{p}{100}\right) = -\dfrac{h}{7}$ (kết quả làm tròn đến hàng phần mười). Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Tại mực nước biển ($h = 0$), áp suất khí quyển là $100$ kPa</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Ở độ cao $7$ km, áp suất khí quyển nhỏ hơn $35$ kPa</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Ở độ cao $14$ km, áp suất khí quyển xấp xỉ $13{,}5$ kPa</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Áp suất khí quyển nhỏ hơn $50$ kPa khi và chỉ khi độ cao $h &gt; 7\ln 2$ km</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Với $h = 0$: $\ln\left(\dfrac{p}{100}\right) = 0 \Leftrightarrow \dfrac{p}{100} = 1 \Leftrightarrow p = 100$ (kPa).
+  </li><li><b>Sai.</b> Với $h = 7$: $p = 100\cdot \mathrm{e}^{-1} \approx 36{,}8\;\text{kPa} &gt; 35\;\text{kPa}$.
+  </li><li><b>Đúng.</b> Với $h = 14$: $p = 100\cdot \mathrm{e}^{-2} \approx 13{,}53 \approx 13{,}5$ (kPa).
+  </li><li><b>Đúng.</b> Ta có $p &lt; 50 \Leftrightarrow 100\cdot \mathrm{e}^{-\frac{h}{7}} &lt; 50 \Leftrightarrow \mathrm{e}^{-\frac{h}{7}} &lt; \dfrac{1}{2} \Leftrightarrow -\dfrac{h}{7} &lt; -\ln 2 \Leftrightarrow h &gt; 7\ln 2$ (km).
+</li></ol></div></section>
+<section class="cau" id="c47" data-n="47" data-loai="tf" data-muc="C" data-da="DDSD"><header><span class="so">Câu 7</span><span class="muc mC" title="Mã ID: 1D6C4-4">Vận dụng cao</span></header><div class="de">Cho phương trình $9^x - 2(m + 1)\cdot 3^x + 2m + 1 = 0$, với $m$ là tham số thực. Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Khi $m = 0$, phương trình có nghiệm duy nhất $x = 0$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Với mọi giá trị của tham số $m$, phương trình luôn nhận $x = 0$ là một nghiệm</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Phương trình có hai nghiệm phân biệt khi và chỉ khi $m &gt; -\dfrac{1}{2}$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Có đúng $3$ giá trị nguyên của $m$ để phương trình có hai nghiệm phân biệt cùng nhỏ hơn $2$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 3^x$ ($t &gt; 0$), phương trình trở thành:
+\[
+t^2 - 2(m + 1)t + 2m + 1 = 0 \Leftrightarrow (t - 1)(t - 2m - 1) = 0 \Leftrightarrow \hoac{&amp;t = 1\\&amp;t = 2m + 1.}
+\]
+<ol type=a><li><b>Đúng.</b> Khi $m = 0$, phương trình theo $t$ có nghiệm kép $t = 1 \Rightarrow 3^x = 1 \Leftrightarrow x = 0$.
+  </li><li><b>Đúng.</b> Vì $t = 1 &gt; 0$ luôn là nghiệm nên $x = 0$ luôn là nghiệm với mọi $m \in \mathbb{R}$.
+  </li><li><b>Sai.</b> Phương trình có hai nghiệm phân biệt khi và chỉ khi $t_2 = 2m + 1 &gt; 0$ và $t_2 \neq 1$, tức là $m &gt; -\dfrac{1}{2}$ và $m \neq 0$.
+  </li><li><b>Đúng.</b> Nghiệm $x_1 = 0$ đã thỏa $x_1 &lt; 2$. Để phương trình có hai nghiệm phân biệt đều nhỏ hơn $2$, cần:
+  \[
+  \heva{&amp;0 &lt; 2m + 1 &lt; 3^2 = 9\\&amp;2m + 1 \neq 1} \Leftrightarrow \heva{&amp;-\dfrac{1}{2} &lt; m &lt; 4\\&amp;m \neq 0.}
+  \]
+  Các giá trị nguyên của $m$ là $m \in \{1; 2; 3\}$, gồm đúng $3$ giá trị.
+</li></ol></div></section>
+<section class="cau" id="c48" data-n="48" data-loai="tf" data-muc="C" data-da="DSDD"><header><span class="so">Câu 8</span><span class="muc mC" title="Mã ID: 1D6C4-5">Vận dụng cao</span></header><div class="de">Cho bất phương trình $\left(2^x - 8\right)\left(\log_2 x - 2\right) \le 0$. Xét tính đúng sai của các khẳng định sau:</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Điều kiện xác định của bất phương trình là $x &gt; 0$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> $x = 2$ là một nghiệm của bất phương trình</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Tập nghiệm của bất phương trình là $S = [3; 4]$</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Nếu thay dấu $\le$ bằng dấu $&lt;$ thì bất phương trình không có nghiệm nguyên nào</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ol type=a><li><b>Đúng.</b> Điều kiện xác định của $\log_2 x$ là $x &gt; 0$.
+  </li><li><b>Sai.</b> Thay $x = 2$ vào vế trái: $(2^2 - 8)(\log_2 2 - 2) = (-4)(-1) = 4 &gt; 0$, không thỏa mãn bất phương trình.
+  </li><li><b>Đúng.</b> Trên $(0; +\infty)$, ta có $2^x - 8 = 0 \Leftrightarrow x = 3$ và $\log_2 x - 2 = 0 \Leftrightarrow x = 4$.
+  <ul><li>Với $0 &lt; x &lt; 3$: $2^x - 8 &lt; 0$ và $\log_2 x - 2 &lt; 0 \Rightarrow$ tích dương.
+    </li><li>Với $3 \le x \le 4$: $2^x - 8 \ge 0$ và $\log_2 x - 2 \le 0 \Rightarrow$ tích $\le 0$.
+    </li><li>Với $x &gt; 4$: $2^x - 8 &gt; 0$ và $\log_2 x - 2 &gt; 0 \Rightarrow$ tích dương.
+  </li></ul>
+  Vậy tập nghiệm là $S = [3; 4]$.
+  </li><li><b>Đúng.</b> Khi thay dấu $\le$ bằng dấu $&lt;$, tập nghiệm trở thành $(3; 4)$, không chứa số nguyên nào.
+</li></ol></div></section>
+<h2 class="phan">PHẦN III. Trả lời ngắn</h2>
+<section class="cau" id="c49" data-n="49" data-loai="sa" data-muc="H" data-da="5"><header><span class="so">Câu 1</span><span class="muc mH" title="Mã ID: 1D6H4-1">Thông hiểu</span></header><div class="de">Tính tổng các nghiệm của phương trình $5^{x^2-5x+4} = 1$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 1"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $5^{x^2-5x+4} = 1 \Leftrightarrow x^2 - 5x + 4 = 0 \Leftrightarrow \hoac{&amp;x = 1\\&amp;x = 4.}$<br>
+Vậy tổng các nghiệm của phương trình là $1 + 4 = 5$.</div></section>
+<section class="cau" id="c50" data-n="50" data-loai="sa" data-muc="H" data-da="4"><header><span class="so">Câu 2</span><span class="muc mH" title="Mã ID: 1D6H4-2">Thông hiểu</span></header><div class="de">Tìm nghiệm của phương trình $\log_2(x + 6) = \log_2(x + 1) + 1$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 2"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $\heva{&amp;x + 6 &gt; 0\\&amp;x + 1 &gt; 0} \Leftrightarrow x &gt; -1$.<br>
+Phương trình tương đương với:
+\[
+\log_2(x + 6) = \log_2\!\left[2(x + 1)\right] \Leftrightarrow x + 6 = 2x + 2 \Leftrightarrow x = 4 \quad (\text{thỏa mãn}).
+\]
+Vậy nghiệm của phương trình là $x = 4$.</div></section>
+<section class="cau" id="c51" data-n="51" data-loai="sa" data-muc="H" data-da="4"><header><span class="so">Câu 3</span><span class="muc mH" title="Mã ID: 1D6H4-4">Thông hiểu</span></header><div class="de">Bất phương trình $\log_2(x^2 - 4x + 3) \le 3$ có bao nhiêu nghiệm nguyên?</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 3"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $x^2 - 4x + 3 &gt; 0 \Leftrightarrow \hoac{&amp;x &lt; 1\\&amp;x &gt; 3.}$<br>
+Vì cơ số $2 &gt; 1$ nên bất phương trình tương đương:
+\[
+x^2 - 4x + 3 \le 2^3 \Leftrightarrow x^2 - 4x - 5 \le 0 \Leftrightarrow -1 \le x \le 5.
+\]
+Kết hợp với điều kiện xác định, ta được tập nghiệm $S = [-1; 1) \cup (3; 5]$.<br>
+Các nghiệm nguyên là $x \in \{-1; 0; 4; 5\}$, gồm $4$ nghiệm nguyên.</div></section>
+<section class="cau" id="c52" data-n="52" data-loai="sa" data-muc="V" data-da="81"><header><span class="so">Câu 4</span><span class="muc mV" title="Mã ID: 1D6V4-2">Vận dụng</span></header><div class="de">Tính tích các nghiệm của phương trình $\log_3^2 x - 4\log_3 x + 3 = 0$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 4"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $x &gt; 0$.<br>
+Đặt $t = \log_3 x$, phương trình trở thành:
+\[
+t^2 - 4t + 3 = 0 \Leftrightarrow \hoac{&amp;t = 1\\&amp;t = 3} \Leftrightarrow \hoac{&amp;x = 3\\&amp;x = 27.}
+\]
+Cả hai nghiệm đều thỏa mãn $x &gt; 0$. Tích các nghiệm bằng $3 \cdot 27 = 81$.</div></section>
+<section class="cau" id="c53" data-n="53" data-loai="sa" data-muc="V" data-da="10"><header><span class="so">Câu 5</span><span class="muc mV" title="Mã ID: 1D6V4-4">Vận dụng</span></header><div class="de">Tập nghiệm của bất phương trình $\log_{\frac{1}{2}}(x^2 - 5x + 6) \ge -1$ có dạng $S = [a; b) \cup (c; d]$. Tính giá trị biểu thức $T = a + b + c + d$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 5"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $x^2 - 5x + 6 &gt; 0 \Leftrightarrow \hoac{&amp;x &lt; 2\\&amp;x &gt; 3.}$<br>
+Vì cơ số $0 &lt; \dfrac{1}{2} &lt; 1$ nên bất phương trình đảo chiều:
+\[
+x^2 - 5x + 6 \le \left(\dfrac{1}{2}\right)^{-1} \Leftrightarrow x^2 - 5x + 6 \le 2 \Leftrightarrow x^2 - 5x + 4 \le 0 \Leftrightarrow 1 \le x \le 4.
+\]
+Kết hợp điều kiện xác định, ta thu được $S = [1; 2) \cup (3; 4]$.<br>
+Do đó $a = 1$, $b = 2$, $c = 3$, $d = 4$, suy ra $T = 1 + 2 + 3 + 4 = 10$.</div></section>
+<section class="cau" id="c54" data-n="54" data-loai="sa" data-muc="V" data-da="8"><header><span class="so">Câu 6</span><span class="muc mV" title="Mã ID: 1D6V4-6">Vận dụng</span></header><div class="de">Sự tăng trưởng của một loài vi khuẩn được mô hình hóa theo công thức $N(t) = N_0\mathrm{e}^{rt}$, trong đó $N_0$ là số lượng vi khuẩn ban đầu, $r &gt; 0$ là tỉ lệ tăng trưởng và $t$ (giờ) là thời gian tăng trưởng. Biết ban đầu có $200$ con vi khuẩn và sau $4$ giờ có $800$ con. Hỏi sau bao nhiêu giờ (kể từ lúc ban đầu) số lượng vi khuẩn đạt $3200$ con?</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo giả thiết, tại $t = 4$ ta có:
+\[
+800 = 200\mathrm{e}^{4r} \Leftrightarrow \mathrm{e}^{4r} = 4.
+\]
+Gọi $t$ (giờ) là thời gian để số lượng vi khuẩn đạt $3200$ con:
+\[
+3200 = 200\mathrm{e}^{rt} \Leftrightarrow \mathrm{e}^{rt} = 16 = 4^2 = \left(\mathrm{e}^{4r}\right)^2 = \mathrm{e}^{8r} \Leftrightarrow rt = 8r \Leftrightarrow t = 8.
+\]
+Vậy sau $8$ giờ số lượng vi khuẩn đạt $3200$ con.</div></section>
+<section class="cau" id="c55" data-n="55" data-loai="sa" data-muc="C" data-da="3"><header><span class="so">Câu 7</span><span class="muc mC" title="Mã ID: 1D6C4-4">Vận dụng cao</span></header><div class="de">Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $4^x - 2^{x+2} + m = 0$ có hai nghiệm thực phân biệt?</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 7"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $t = 2^x$ ($t &gt; 0$), phương trình trở thành:
+\[
+t^2 - 4t + m = 0. \qquad (*)
+\]
+Phương trình ban đầu có hai nghiệm thực phân biệt khi và chỉ khi $(*)$ có hai nghiệm dương phân biệt:
+\[
+\heva{&amp;\Delta' = 4 - m &gt; 0\\&amp;S = 4 &gt; 0\\&amp;P = m &gt; 0} \Leftrightarrow 0 &lt; m &lt; 4.
+\]
+Vì $m \in \mathbb{Z}$ nên $m \in \{1; 2; 3\}$. Vậy có $3$ giá trị nguyên của $m$.</div></section>
+<section class="cau" id="c56" data-n="56" data-loai="sa" data-muc="C" data-da="20"><header><span class="so">Câu 8</span><span class="muc mC" title="Mã ID: 1D6C4-5">Vận dụng cao</span></header><div class="de">Có bao nhiêu số nguyên $x \in [-20; 20]$ là nghiệm của bất phương trình $\log_2(2^x + 3) &gt; x + 2$?</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 8"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Điều kiện xác định: $2^x + 3 &gt; 0$ (luôn đúng với mọi $x \in \mathbb{R}$).<br>
+Ta có:
+\begin{align*}
+\log_2(2^x + 3) &gt; x + 2 &amp;\Leftrightarrow 2^x + 3 &gt; 2^{x+2} \\
+&amp;\Leftrightarrow 2^x + 3 &gt; 4\cdot 2^x \\
+&amp;\Leftrightarrow 3\cdot 2^x &lt; 3 \Leftrightarrow 2^x &lt; 1 \Leftrightarrow x &lt; 0.
+\end{align*}
+Các số nguyên $x \in [-20; 20]$ thỏa mãn $x &lt; 0$ là $x \in \{-20; -19; \ldots; -1\}$.<br>
+Số nghiệm nguyên thỏa mãn là $(-1) - (-20) + 1 = 20$.</div></section>
+</main>
+<footer>MCT MATH – Thầy Mai Công Tới · Học online Toán 11 học kì 2</footer>
+<script id="du-lieu" type="application/json">{"ban": "luyen-tap", "ma": "bai-21", "ten": "Bài 21. Phương trình, bất phương trình mũ và lôgarit", "phut": 45, "gas": "", "tong": 22.0, "coTuLuan": false}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('du-lieu').textContent),than=document.getElementById('than'),cc=document.getElementById('cong-cu');
+var CAU=[].slice.call(document.querySelectorAll('.cau'));
+var KHOA='de-toan:'+location.pathname+':'+D.ma+':'+D.ban;
+var TEN_MUC={N:'Nhận biết',H:'Thông hiểu',V:'Vận dụng',C:'Vận dụng cao'};
+function doc(){try{return JSON.parse(localStorage.getItem(KHOA)||'null')}catch(e){return null}}
+function ghi(o){try{localStorage.setItem(KHOA,JSON.stringify(o))}catch(e){}}
+function tao(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function nut(x,f,cha,c){var b=tao('button',c,x);b.type='button';b.addEventListener('click',f);(cha||cc).append(b);return b}
+function so(v){return String(v).replace(/\s/g,'').replace('−','-').replace(',','.')}
+function bang(a,b){a=so(a);b=so(b);if(a==='')return false;return a===b||(!isNaN(a)&&!isNaN(b)&&Math.abs(a-b)<1e-9)}
+/* đọc / đặt câu trả lời của một câu */
+function lay(c){var l=c.dataset.loai,x;
+  if(l==='mc'){x=c.querySelector('.p.chon');return x?x.dataset.k:''}
+  if(l==='tf')return [].map.call(c.querySelectorAll('.y'),function(y){var b=y.querySelector('.chon');return b?b.dataset.k:'-'}).join('');
+  x=c.querySelector('input,textarea');return x?x.value.trim():''}
+function dat(c,v){var l=c.dataset.loai;if(!v)return;
+  if(l==='mc'){var p=c.querySelector('.p[data-k="'+v+'"]');if(p)p.classList.add('chon')}
+  else if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){var b=y.querySelector('[data-k="'+v[i]+'"]');if(b)b.classList.add('chon')});
+  else c.querySelector('input,textarea').value=v}
+function daLam(c){var v=lay(c);return c.dataset.loai==='tf'?/[DS]/.test(v):v!==''}
+function diemCau(l,v,k){
+  if(l==='mc')return v===k?.25:0;
+  if(l==='sa')return bang(v,k)?.5:0;
+  if(l==='tf'){var n=0;for(var i=0;i<4;i++)n+=v[i]===k[i];return [0,.1,.25,.5,1][n]}
+  return 0}
+function chuDA(l,k){return l==='tf'?k.split('').map(function(x,i){return 'abcd'[i]+') '+(x==='D'?'Đúng':'Sai')}).join(' · '):k}
+/* tô đúng/sai; lo = lộ cả đáp án đúng */
+function to(c,lo){var l=c.dataset.loai,k=c.dataset.da,v=lay(c);
+  if(l==='mc')c.querySelectorAll('.p').forEach(function(p){p.classList.toggle('dung',p.dataset.k===k&&(lo||v===k));p.classList.toggle('sai',p.dataset.k===v&&v!==k)});
+  if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){y.querySelectorAll('button').forEach(function(b){var ch=b.classList.contains('chon');b.classList.toggle('dung',b.dataset.k===k[i]&&(lo||ch));b.classList.toggle('sai',ch&&b.dataset.k!==k[i])})});
+  if(l==='sa'){var i=c.querySelector('input');i.classList.toggle('dung',bang(v,k));i.classList.toggle('sai',v!==''&&!bang(v,k))}}
+function boTo(c){c.querySelectorAll('.dung,.sai').forEach(function(x){x.classList.remove('dung','sai')});var b=c.querySelector('.bao');if(b)b.textContent=''}
+function dungHet(c){var l=c.dataset.loai;return l==='tf'?lay(c)===c.dataset.da:l==='sa'?bang(lay(c),c.dataset.da):lay(c)===c.dataset.da}
+var khoa=false,saiKhiDoi=function(){};
+than.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;var c=b.closest('.cau,.vd');if(!c)return;
+  if(b.classList.contains('lgb')){moLG(c,c.querySelector('.lg').hidden);return}
+  if(!c.classList.contains('cau'))return;
+  if(b.classList.contains('p')){
+    if(khoa||c.dataset.xong)return;
+    c.querySelectorAll('.p').forEach(function(x){x.classList.toggle('chon',x===b)});
+    if(D.ban!=='lam-bai')kiem(c);saiKhiDoi(c);
+  }else if(b.parentNode.classList.contains('nut2')){
+    if(khoa||c.dataset.xong)return;
+    boTo(c);b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('chon',x===b)});saiKhiDoi(c);
+  }else if(b.classList.contains('kt'))kiem(c);
+});
+than.addEventListener('input',function(ev){var c=ev.target.closest('.cau');if(c){boTo(c);saiKhiDoi(c)}});
+than.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){var c=ev.target.closest('.cau');if(c&&c.dataset.da!==undefined&&D.ban!=='lam-bai')kiem(c)}});
+function moLG(c,mo){var g=c.querySelector('.lg'),b=c.querySelector('.lgb');if(!g||!b)return;g.hidden=!mo;b.textContent=mo?'Ẩn lời giải':'Xem lời giải';b.setAttribute('aria-expanded',mo)}
+function kiem(c){var bao=c.querySelector('.bao');
+  if(!daLam(c)||(c.dataset.loai==='tf'&&/-/.test(lay(c)))){bao.textContent='Em trả lời đủ rồi bấm Kiểm tra nhé.';return}
+  var ok=dungHet(c);to(c,D.ban==='luyen-tap');
+  bao.textContent=ok?'✓ Chính xác!':D.ban==='luyen-tap'?'✗ Chưa đúng. Đáp án: '+chuDA(c.dataset.loai,c.dataset.da):'✗ Chưa đúng, em thử lại.';
+  if(D.ban==='luyen-tap'){c.dataset.xong=ok?'dung':'sai';moLG(c,true)}
+  saiKhiDoi(c)}
+/* thanh lọc mức độ (khi có từ 2 mức độ trở lên) */
+function taoLoc(khiDoi){
+  var dem={N:0,H:0,V:0,C:0},co=0;
+  CAU.forEach(function(c){var m=c.dataset.muc;if(m&&dem[m]!==undefined){if(!dem[m])co++;dem[m]++}});
+  if(co<2)return null;
+  var d=tao('div','loc');d.setAttribute('role','group');d.setAttribute('aria-label','Lọc theo mức độ');
+  var ds=[['','Tất cả ('+CAU.length+')']];
+  ['N','H','V','C'].forEach(function(m){if(dem[m])ds.push([m,TEN_MUC[m]+' ('+dem[m]+')'])});
+  ds.forEach(function(x,idx){
+    var b=nut(x[1],function(){
+      d.querySelectorAll('button').forEach(function(k){k.classList.toggle('dang',k===b)});
+      khiDoi(x[0]);
+    },d,idx===0?'dang':'');
+    b.dataset.m=x[0];
+  });
+  return d;
+}
+/* ===== Lý thuyết ===== */
+function lyThuyet(){
+  var vds=[].slice.call(document.querySelectorAll('.vd'));
+  if(vds.some(function(v){return v.querySelector('.lg')})){
+    var het=nut('Hiện tất cả lời giải ví dụ',function(){
+      var mo=het.getAttribute('aria-pressed')!=='true';
+      het.setAttribute('aria-pressed',mo);
+      het.textContent=mo?'Ẩn lời giải ví dụ':'Hiện tất cả lời giải ví dụ';
+      vds.forEach(function(v){moLG(v,mo)});
+    });
+  }
+  nut('In / Lưu PDF',function(){window.print()});
+}
+function bangSo(f){var d=tao('nav','bangso'),truoc='';d.setAttribute('aria-label','Danh sách câu');var p=0;
+  CAU.forEach(function(c){if(c.dataset.loai!==truoc){truoc=c.dataset.loai;p++;d.append(tao('i','',['','I','II','III','IV','V','VI'][p]))}
+    var b=nut(c.querySelector('.so').textContent.replace('Câu ',''),function(){f(c)},d);b.dataset.c=c.dataset.n;b.setAttribute('aria-label','Phần '+p+' câu '+b.textContent)});
+  return d}
+function nutSo(c){return than.querySelector('.bangso [data-c="'+c.dataset.n+'"]')}
+/* ===== Luyện tập ===== */
+function luyenTap(){
+  var st=doc()||{i:0,v:{},x:{}},muc='',ds=CAU.slice(),bs=bangSo(function(c){var idx=ds.indexOf(c);if(idx>=0)den(idx)}),dem=tao('span');
+  var loc=taoLoc(function(m){
+    muc=m;
+    ds=m?CAU.filter(function(c){return c.dataset.muc===m}):CAU.slice();
+    CAU.forEach(function(c){var b=nutSo(c);if(b)b.hidden=ds.indexOf(c)<0});
+    den(0);
+  });
+  than.prepend(bs);if(loc)than.prepend(loc);
+  cc.append(dem);
+  nut('Làm lại',function(){try{localStorage.removeItem(KHOA)}catch(e){}location.reload()});
+  document.querySelectorAll('.phan').forEach(function(h){h.hidden=true});
+  var d=tao('div','dieu');nut('← Câu trước',function(){den(i-1)},d,'nutto');nut('Câu sau →',function(){den(i+1)},d,'nutto');than.append(d);
+  CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input');if(n)n.readOnly=true}});
+  var i=Math.min(st.i||0,ds.length-1);
+  function cap(){var x=0,y=0;CAU.forEach(function(c){var b=nutSo(c),k=c.dataset.xong;b.classList.toggle('dung',k==='dung');b.classList.toggle('sai',k==='sai');b.classList.toggle('nay',ds[i]===c);if(k){y++;x+=k==='dung'}});dem.textContent='Đúng '+x+'/'+y+' · đã làm '+y+'/'+CAU.length}
+  function luu(){st={i:muc?st.i:i,v:{},x:{}};CAU.forEach(function(c){st.v[c.dataset.n]=lay(c);if(c.dataset.xong)st.x[c.dataset.n]=c.dataset.xong});ghi(st)}
+  function den(k){if(k<0||k>=ds.length)return;i=k;CAU.forEach(function(c){c.hidden=c!==ds[i]});d.children[0].disabled=i===0;d.children[1].disabled=i===ds.length-1;cap();luu()}
+  saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input');if(n)n.readOnly=true}cap();luu()};
+  den(i)}
+/* ===== Làm bài ===== */
+function lamBai(){
+  var st=doc()||{},dh=tao('span','dongho'),gio;cc.append(dh);
+  var bs=bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}),kq=tao('div','the'),dau=tao('form','the'),nop;
+  kq.hidden=true;
+  dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p></p><button class="nutto">Bắt đầu làm bài</button>';
+  dau.querySelector('p').textContent='Thời gian '+D.phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài.'+(D.gas?' Họ tên, lớp và bài làm được gửi về bảng điểm của giáo viên.':'');
+  than.prepend(dau,kq,bs);
+  nop=nut('Nộp bài',function(){var t=CAU.filter(function(c){return !daLam(c)}).length;
+    if(!nop.dataset.hoi){nop.dataset.hoi=1;nop.textContent=(t?'Còn '+t+' câu trống. ':'')+'Bấm lần nữa để nộp';setTimeout(function(){delete nop.dataset.hoi;nop.textContent='Nộp bài'},5000);return}
+    ketThuc()},than,'nutto');
+  function hien(m){[].forEach.call(than.children,function(x){if(x!==dau&&x!==kq)x.hidden=!m});dau.hidden=m}
+  function tick(){var c=Math.ceil((st.het-Date.now())/1000);if(c<=0){dh.textContent='HẾT GIỜ';ketThuc();return}
+    dh.textContent=('0'+Math.floor(c/60)).slice(-2)+':'+('0'+c%60).slice(-2)}
+  function chay(){hien(true);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
+  function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
+  function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
+  saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
+  dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;ghi(st);chay()});
+  function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})})}
+  function ketThuc(){if(st.nop)return;st.v=gom();st.nop=Date.now();ghi(st);khoaBai();cham()}
+  function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
+    kq.append(tao('h2','','Kết quả của '+st.ten+' ('+st.lop+')'));
+    var f=function(x){return (Math.round(x*100)/100).toLocaleString('vi-VN')};
+    kq.append(tao('p','diem',f(o.diem)+' / '+f(o.tong)+' điểm'));
+    if(o.tong>0&&Math.abs(o.tong-10)>1e-6)kq.append(tao('p','','Quy về thang 10: '+f(o.diem/o.tong*10)));
+    if(D.coTuLuan)kq.append(tao('p','','Chưa gồm phần tự luận, thầy cô chấm riêng.'));
+    CAU.forEach(function(c){var r=(o.cau||{})[c.dataset.n],b=nutSo(c);if(r===undefined)return;b.classList.remove('day');b.classList.add(r==='dung'?'dung':'sai');
+      if(c.dataset.da!==undefined){to(c,true);var bao=c.querySelector('.bao');if(bao){bao.hidden=false;bao.textContent=r==='dung'?'✓ Chính xác!':'✗ Chưa đúng. Đáp án: '+chuDA(c.dataset.loai,c.dataset.da)}}
+      else if(c.dataset.loai==='mc'){var p=c.querySelector('.p.chon');if(p)p.classList.add(r==='dung'?'dung':'sai')}
+      var ccEl=c.querySelector('.cc');if(ccEl)ccEl.hidden=false;
+      moLG(c,true);});
+    if(CAU.some(function(c){return c.querySelector('.lg')})){
+      var nutAn=nut('Ẩn tất cả lời giải',function(){
+        var dangMo=nutAn.dataset.mo!=='0';
+        nutAn.dataset.mo=dangMo?'0':'1';
+        nutAn.textContent=dangMo?'Hiện tất cả lời giải':'Ẩn tất cả lời giải';
+        CAU.forEach(function(c){moLG(c,!dangMo)});
+      },kq,'nutto');
+      nutAn.style.marginTop='10px';
+    }
+    kq.scrollIntoView()}
+  function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  var dang=false;
+  function cham(){
+    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
+    if(dang)return;dang=true;cho('Đang gửi bài…');
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
+    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
+  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
+  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+({'ly-thuyet':lyThuyet,'luyen-tap':luyenTap,'lam-bai':lamBai})[D.ban]();
+})();
+
+</script>
+</body>
+</html>
